@@ -19,6 +19,7 @@ In one terminal:
 
     $ ./ofdpa.sh
 Open another terminal: 
+
     $ ./indigo.sh ONOS_IP
 
 The files mentioned above include all the instructions on the WiKi, see details on [HardSwitchInstallation](https://wiki.onosproject.org/display/ONOS/Hardware+Switch+Installation+Guide)
