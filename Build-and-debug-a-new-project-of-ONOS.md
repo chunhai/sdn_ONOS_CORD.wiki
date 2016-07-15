@@ -1,4 +1,4 @@
-Before doing this, you should have already install and run ONOS on your PC. If not, please refer to my previous blog: [Install and Run ONOS on OS X](https://github.com/fch0528/ONOS-beginner/wiki/Install-and-Run-ONOS-on-OS-X)
+Before doing this, you should have already install and run ONOS on your PC. If not, please refer to my previous blog: [Install and Run ONOS on OS X](https://github.com/Chunhai/Documentations/wiki/Install-and-Run-ONOS-on-OS-X)
 
 This demo is executed on OS X, with 1.6.0 SNAPSHOT.
 
