@@ -1,0 +1,121 @@
+![Fabric Structure](https://github.com/Chunhai/Documentations/blob/master/Images/Fabric.jpg)
+#Install ONOS on your host machine
+If you already have ONOS, please skip this section, otherwise, please refer to [Installing and Running ONOS](https://github.com/Chunhai/Documentations/wiki/Install-and-Run-ONOS-on-OS-X) for details.
+
+#Set IPs on the servers after installing Ubuntu
+
+According to the structure of fabric, manually (system settings->network) set IPs on both servers, eg:
+
+    Port        IPv4                    netmask              gateway                 DNS
+    eth0    10.155.136.38            255.255.255.0         10.155.136.38        4.2.2.2 4.2.2.4
+    eth1    11.0.1.10                255.255.255.0         11.0.1.254               N/A
+
+Besides, add a route manually in eth1 settings. For example, in the above case, set IP as 11.0.2.0, netmask as 255.255.255.0, and gateway as 11.0.1.254.
+
+Similar settings in the other server.
+
+#Set up the switches
+In one terminal: 
+
+    $ ./ofdpa.sh
+Open another terminal: 
+    $ ./indigo.sh ONOS_IP
+
+The files mentioned above include all the instructions on the WiKi, see details on [HardSwitchInstallation](https://wiki.onosproject.org/display/ONOS/Hardware+Switch+Installation+Guide)
+ 
+Attention: You need to re-plugin the cables of switches whenever reinstalling the ofdpa package.
+
+#Run ONOS with the fabric cell and netcfg-cfg.json
+
+Copy netcfg-cfg.json (as below) into the folder of /Applications/config, locally running ONOS will use this cfg by default.
+
+    {
+        "ports" : {
+        "of:0000000000000017/33" : {
+            "interfaces" : [
+            {
+                "ips" : [ "11.0.2.254/24" ]
+            }
+            ]
+        },
+        "of:0000000000000018/33" : {
+            "interfaces" : [
+            {
+                "ips" : [ "11.0.1.254/24" ]
+            }
+            ]
+        }
+        },
+        "devices" : {
+            "of:0000000000000017" : {
+                "segmentrouting" : {
+                    "name" : "Leaf-R1",
+                    "nodeSid" : 101,
+                    "routerIp" : "11.0.2.254",
+                    "routerMac" : "00:00:00:00:02:80",
+                    "isEdgeRouter" : true,
+                    "adjacencySids" : []
+                }
+            },
+            "of:0000000000000018" : {
+                "segmentrouting" : {
+                    "name" : "Leaf-R2",
+                    "nodeSid" : 102,
+                    "routerIp" : "11.0.1.254",
+                    "routerMac" : "00:00:00:00:01:80",
+                    "isEdgeRouter" : true,
+                    "adjacencySids" : []
+                }
+            },
+            "of:0000000000000019" : {
+                "segmentrouting" : {
+                    "name" : "Spine-R1",
+                    "nodeSid" : 103,
+                    "routerIp" : "192.168.0.11",
+                    "routerMac" : "00:00:01:00:11:80",
+                    "isEdgeRouter" : false,
+                    "adjacencySids" : []
+                }
+            },
+            "of:0000000000000010" : {
+                "segmentrouting" : {
+                    "name" : "Spine-R2",
+                    "nodeSid" : 104,
+                    "routerIp" : "192.168.0.22",
+                    "routerMac" : "00:00:01:00:22:80",
+                    "isEdgeRouter" : false,
+                    "adjacencySids" : []
+                }
+            }
+        },
+        "hosts" : {
+            "00:0e:1e:97:06:22/-1" : {
+                "basic": {
+                    "ips": ["11.0.2.10"],
+                    "location": "of:0000000000000017/33"
+                }
+            },
+            "00:0e:1e:97:04:52/-1" : {
+                "basic": {
+                    "ips": ["11.0.1.10"],
+                    "location": "of:0000000000000018/33"
+                }
+            }
+        }
+    }
+
+The cell contains the apps that need to be activated:
+
+    export ONOS_NIC=10.155.131.*
+    export OC1="10.155.131.126"             <<<<<<<ONOS IP
+    #export OCN="192.168.56.103"
+
+    export ONOS_APPS="drivers,openflow-base,netcfghostprovider,netcfglinksprovider,segmentrouting"
+
+Then, run ONOS:
+  
+    $ ok clean
+
+Push the configure file again if necessary
+    
+    $ onos-netcfg 127.0.0.1 netcfg-cfg.json
