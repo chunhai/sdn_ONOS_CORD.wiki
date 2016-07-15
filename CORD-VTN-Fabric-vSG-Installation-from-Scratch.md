@@ -446,7 +446,7 @@ Edit vtn-external.yaml:
                   node: service#vtn
                   relationship: tosca.relationships.UsedByService
           properties:
-              install_dependencies: https://github.com/fch0528/ONOS-Setup/blob/master/cord-config-1.0-SNAPSHOT.oar,https://github.com/fch0528/ONOS-Setup/blob/master/vtn-1.0-SNAPSHOT.oar          <<<<<<< Not sure if it's right
+              install_dependencies: https://github.com/Chunhai/Documentations/blob/master/cord-config-1.0-SNAPSHOT.oar,https://github.com/Chunhai/Documentations/blob/master/vtn-1.0-SNAPSHOT.oar          <<<<<<< Not sure if it's right
               dependencies: org.onosproject.drivers, org.onosproject.drivers.ovsdb, org.onosproject.openflow-base, org.onosproject.ovsdb-base, org.onosproject.dhcp
               autogenerate: vtn-network-cfg
 Check the docker containers:
