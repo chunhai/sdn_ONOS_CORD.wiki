@@ -10,7 +10,7 @@ Create a veth pair and set veth0 as a "dataPlaneIntf" in network-cfg.json
 Now, add veth1 and the actual physical interface, eth1 here in example, to the fabric bridge. 
 
     $ sudo brctl addif fabric veth1
-    $ sudo brctl addif fabric eth1
+    $ sudo brctl addif fabric eth1         <<< before doing this, log out VTN ONOS
     $ sudo brctl show
       bridge name    bridge id       STP enabled interfaces
        fabric      8000.000000000001   no         eth1
@@ -47,4 +47,9 @@ Potential problems:
 1. It seems that this function has some conflicts with VTN. The hosts in different cannot ping each other any more.
 
 2. Only hosts in the same subnet and in the same server(compute node) can ping each other. In this case, only hosts with IP addresses range of 12.0.0.0/24 can ping each other successfully.
+
+
+Reference:
+
+https://wiki.onosproject.org/display/ONOS/CORD+VTN
      
