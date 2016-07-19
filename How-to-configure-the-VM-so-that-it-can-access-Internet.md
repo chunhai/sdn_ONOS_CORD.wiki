@@ -1,0 +1,50 @@
+![Internet](https://github.com/Chunhai/Documentations/blob/master/Images/InternetAccess.png)
+
+First, you'd create a bridge named "fabric" (it doesn't have to be fabric). 
+
+    $ sudo brctl addbr fabric
+Create a veth pair and set veth0 as a "dataPlaneIntf" in network-cfg.json 
+
+    $ sudo ip link add veth0 type veth peer name veth1
+
+Now, add veth1 and the actual physical interface, eth1 here in example, to the fabric bridge. 
+
+    $ sudo brctl addif fabric veth1
+    $ sudo brctl addif fabric eth1
+    $ sudo brctl show
+      bridge name    bridge id       STP enabled interfaces
+       fabric      8000.000000000001   no         eth1
+                                                  veth1
+Set fabric bridge MAC address to the virtual gateway MAC address, which is "privateGatewayMac" in network-cfg.json.  
+
+    $ sudo ip link set address 00:00:00:00:00:01 dev fabric
+
+Now, add routes of your virtual network IP ranges and NAT rules. 
+
+    $ sudo route add -net 12.0.0.0/16 dev fabric
+    $ sudo netstat -rn
+      Kernel IP routing table
+      Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
+      0.0.0.0         45.55.0.1       0.0.0.0         UG        0 0          0 eth0
+      45.55.0.0       0.0.0.0         255.255.224.0   U         0 0          0 eth0
+      12.0.0.0        0.0.0.0         255.255.0.0     U         0 0          0 fabric
+  
+    $ sudo iptables -A FORWARD -d 12.0.0.0/16 -j ACCEPT
+    $ sudo iptables -A FORWARD -s 12.0.0.0/16 -j ACCEPT
+    $ sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+You should enable ip_forward, of course. 
+
+    $ sudo sysctl net.ipv4.ip_forward=1
+It's ready. Make sure all interfaces are activated and able to ping to the other compute nodes with "hostManagementIp". 
+
+    $ sudo ip link set br-int up
+    $ sudo ip link set veth0 up
+    $ sudo ip link set veth1 up
+    $ sudo ip link set fabric up
+
+Potential problems:
+
+1. It seems that this function has some conflicts with VTN. The hosts in different cannot ping each other any more.
+
+2. Only hosts in the same subnet and in the same server(compute node) can ping each other. In this case, only hosts with IP addresses range of 12.0.0.0/24 can ping each other successfully.
+     
