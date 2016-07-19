@@ -4,7 +4,7 @@ This clones the ONOS repository to your home directory named onos.
 
 #2 Install Karaf and Maven 
     ~$ cd; mkdir Downloads Applications
-    ~$ cd Download
+    ~$ cd Downloads
     ~$ wget http://archive.apache.org/dist/karaf/3.0.5/apache-karaf-3.0.5.tar.gz
     ~$ wget http://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
     ~$ tar -zxvf apache-karaf-3.0.5.tar.gz -C ../Applications/
