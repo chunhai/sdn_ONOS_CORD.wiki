@@ -117,6 +117,6 @@ Then, run ONOS:
   
     $ ok clean
 
-Push the configure file again if necessary (note: the ip address is the address of the machine which runs the ONOS for segment routing)
+Push the configure file again if necessary (note: the ip address is the address of the machine which runs the ONOS for segment routing, if it is local, then use 127.0.0.1)
     
     $ onos-netcfg 127.0.0.1 netcfg-cfg.json
