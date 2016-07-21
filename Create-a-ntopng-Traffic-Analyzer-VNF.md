@@ -28,8 +28,8 @@ Then you can see the GUI of ntopng
 #### Notice
  if in your GUI, you cannot see the interface you would like to monitor, then you can go to noting configuration file to manually add the interface you want to monitor. For example, we will modify the configuration file at /etc/ntopng/ntopng.conf to add eth0 and eth1.
 
-    ­G=/var/tmp/ntopng.pid ­
-    i=eth0, eth1
+    ­-G=/var/tmp/ntopng.pid ­
+    -i=eth0, eth1
 
     
 
