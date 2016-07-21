@@ -48,7 +48,8 @@ Potential problems:
 
 2. Only hosts in the same subnet and in the same server(compute node) can ping the Internet. In this case, only hosts with IP addresses range of 12.0.0.0/24 can ping the Internet successfully.
 
-# Undo the actions
+# Undo the above actions
+## Delte the bridges and ports
 Delete the "fabric" bridge.
     $ sudo ip link set fabric down
     $ sudo brctl delbr fabric
@@ -68,6 +69,38 @@ Add eth1 back to ovs bridge (br-int)
     $ sudo ovs-vsctl add-port br-int eth1
 
 In addition, change "dataPlaneIntf" in network-cfg.json from veth0 back to eth1.
+
+##Optional: delete the iptables rules created above.
+List the rules:
+
+    $ sudo iptables -L --line-numbers
+    Chain INPUT (policy ACCEPT)
+    num  target     prot opt source               destination         
+    1    ACCEPT     udp  --  anywhere             anywhere             udp dpt:domain
+    2    ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:domain
+    3    ACCEPT     udp  --  anywhere             anywhere             udp dpt:bootps
+    4    ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:bootps
+
+    Chain FORWARD (policy ACCEPT)`
+    num  target     prot opt source               destination         `
+    1    ACCEPT     all  --  anywhere             192.168.122.0/24     ctstate RELATED,ESTABLISHED`
+    2    ACCEPT     all  --  192.168.122.0/24     anywhere            `
+    3    ACCEPT     all  --  anywhere             anywhere            `
+    4    REJECT     all  --  anywhere             anywhere             reject-with icmp-port-unreachable`
+    5    REJECT     all  --  anywhere             anywhere             reject-with icmp-port-unreachable`
+    6    ACCEPT     all  --  anywhere             12.0.0.0/16         `
+    7    ACCEPT     all  --  12.0.0.0/16          anywhere     `       
+
+    Chain OUTPUT (policy ACCEPT)
+    num  target     prot opt source               destination         
+    1    ACCEPT     udp  --  anywhere             anywhere             udp dpt:bootpc
+
+Delete the rules by line numbers, eg, FORWARD 6 and 7
+
+    $ sudo iptables -D FORWARD 7
+    $ sudo iptables -D FORWARD 6
+
+
 
 Reference:
 
