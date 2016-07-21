@@ -51,6 +51,7 @@ Potential problems:
 # Undo the above actions
 ## Delete the bridges and ports
 Delete the "fabric" bridge.
+
     $ sudo ip link set fabric down
     $ sudo brctl delbr fabric
 
