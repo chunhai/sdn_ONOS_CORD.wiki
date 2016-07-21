@@ -31,7 +31,10 @@ if in your GUI, you cannot see the interface you would like to monitor, then you
     ­-G=/var/tmp/ntopng.pid ­
     -i=eth0, eth1
 
-    
+if you want to stop ntopng service
+
+    ~$ sudo service ntopng stop
+
 
     
 #2. Package and Port the VM image to OpenStack VM Library
