@@ -10,7 +10,7 @@ According to the structure of fabric, manually (system settings->network) set IP
     eth0    10.155.136.38            255.255.255.0         10.155.136.38        4.2.2.2 4.2.2.4
     eth1    11.0.1.10                255.255.255.0         11.0.1.254               N/A
 
-Besides, add a route manually in eth1 settings. For example, in the above case, set IP as 11.0.2.0, netmask as 255.255.255.0, and gateway as 11.0.1.254.
+Besides, add a route manually in eth1 settings. For example, in the above case, set IP as 11.0.2.0, netmask as 255.255.255.0, and gateway as 11.0.1.254, which means if the server has a packet destined at 11.0.2.x, send to gateway at 11.0.1.254, which is the IP address of the ToR switch.
 
 Similar settings in the other server.
 
