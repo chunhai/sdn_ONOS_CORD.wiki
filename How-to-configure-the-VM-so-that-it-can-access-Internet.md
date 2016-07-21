@@ -49,7 +49,7 @@ Potential problems:
 2. Only hosts in the same subnet and in the same server(compute node) can ping the Internet. In this case, only hosts with IP addresses range of 12.0.0.0/24 can ping the Internet successfully.
 
 # Undo the above actions
-## Delte the bridges and ports
+## Delete the bridges and ports
 Delete the "fabric" bridge.
     $ sudo ip link set fabric down
     $ sudo brctl delbr fabric
