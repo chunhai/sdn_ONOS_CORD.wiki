@@ -1,7 +1,7 @@
 The purpose of this page is to show you how to install the Open Source ntopng traffic analyzer VNF on a Ubuntu machine (either server version or desktop version). After then, we show how to create a packaged VM image that includes this ntopng VNF, and then port it to OpenStack VM library.
 
 
-#0. Install ntopng VNF on a Ubuntu VM
+#1. Install ntopng VNF on a Ubuntu VM
    Assuming you have Ubuntu 14.04 LTS operating system, otherwise, change the version number in the command below accordingly.
 
     ~$ wget http://apt-stable.ntop.org/14.04/all/apt-ntop-stable.deb
@@ -24,3 +24,5 @@ now go to any web browser and type
     password: admin
 
 Then you can see the GUI of ntopng
+
+#2. Package and Port the VM image to OpenStack VM Library
