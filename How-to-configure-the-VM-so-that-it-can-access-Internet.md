@@ -21,7 +21,7 @@ Set fabric bridge MAC address to the virtual gateway MAC address, which is "priv
 
 Now, add routes of your virtual network IP ranges and NAT rules. 
 
-    $ sudo route add -net 12.0.0.0/16 dev fabric
+    $ sudo route add -net 12.0.0.0/16 dev fabric         <<<<<<<<<<<< This net should be the same as the VMs that are going to connect to the Internet.
     $ sudo netstat -rn
       Kernel IP routing table
       Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
@@ -48,6 +48,26 @@ Potential problems:
 
 2. Only hosts in the same subnet and in the same server(compute node) can ping the Internet. In this case, only hosts with IP addresses range of 12.0.0.0/24 can ping the Internet successfully.
 
+# Undo the actions
+Delete the "fabric" bridge.
+    $ sudo ip link set fabric down
+    $ sudo brctl delbr fabric
+
+Shut down the peer ports and delete them
+
+    $ sudo ip link set veth0 down
+    $ sudo ip link set veth1 down
+    $ sudo ip link del veth0
+
+Delete veth0 from the ovs bridge (br-int)
+
+    $ sudo ovs-vsctl del-port br-int veth0
+
+Add eth1 back to ovs bridge (br-int)
+
+    $ sudo ovs-vsctl add-port br-int eth1
+
+In addition, change "dataPlaneIntf" in network-cfg.json from veth0 back to eth1.
 
 Reference:
 
