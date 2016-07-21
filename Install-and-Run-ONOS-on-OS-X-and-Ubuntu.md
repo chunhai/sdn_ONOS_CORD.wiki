@@ -1,14 +1,20 @@
-#1 Getting ONOS source code
+#0. Update Kernel
+   for installation on Ubuntu, update the kernel first. 
+   for OS X, skip this step
+
+    ~$ sudo apt-get update
+
+#1. Getting ONOS source code
     ~$ git clone http://gerrit.onosproject.org/onos
 This clones the ONOS repository to your home directory named onos.
 
-#2 Install Karaf and Maven 
+#2. Install Karaf and Maven 
     ~$ cd; mkdir Downloads Applications
     ~$ cd Downloads
-    ~$ wget http://archive.apache.org/dist/karaf/3.0.5/apache-karaf-3.0.5.tar.gz
-    ~$ wget http://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
-    ~$ tar -zxvf apache-karaf-3.0.5.tar.gz -C ../Applications/
-    ~$ tar -zxvf apache-maven-3.3.9-bin.tar.gz -C ../Applications/
+    $ wget http://archive.apache.org/dist/karaf/3.0.5/apache-karaf-3.0.5.tar.gz
+    $ wget http://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+    $ tar -zxvf apache-karaf-3.0.5.tar.gz -C ../Applications/
+    $ tar -zxvf apache-maven-3.3.9-bin.tar.gz -C ../Applications/
 By default, macbook air/pro should have folders of Download and Applications already. In this case, the first line of command is not necessary.
 
 Also, if you did not use wget on your Mac before, then you need to do the following:
@@ -17,22 +23,56 @@ Also, if you did not use wget on your Mac before, then you need to do the follow
      $brew install wget --with-libressl
 The first command is to install brew, then use brew install wget
 
-#3 Install Java 8:
+#3. Install Java 8 JDK 
+#### For Mac OS X 
 Go to System Preference and choose Java, then install/update as you want.
 
-#4 Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH)
-     $vim ~/.bash_profile
-At the end of the file, add the following:
+#### For Ubuntu
+    ~$ sudo apt-get install software-properties-common -y
+    ~$ sudo add-apt-repository ppa:webupd8team/java -y
+    ~$ sudo apt-get update
+    ~$ sudo apt-get install oracle-java8-installer oracle-java8-set-default -y
+It will ask you to acknowledge the license; do so when prompted.
+The second step above may prompt for the installation of python-software-properties. If prompted, do so.
 
-     export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_65.jdk/Contents/Home
+
+#4. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH) 
+#### for Mac OS X
+
+     $vim ~/.bash_profile
+
+At the end of the file, add the following: (update the jdk version number)
+
+     export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_65.jdk/Contents/Home  
      export PATH=$JAVA_HOME/bin:$PATH
      export PATH=$KARAF_ROOT/bin:$PATH
      export ONOS_ROOT=~/onos
      source $ONOS_ROOT/tools/dev/bash_profile
 
-#5 Building ONOS
+close the current terminal and open a new one for the changes to be effective.
+
+#### for Ubuntu
+For Ubuntu, you may need to install vim first, by using the following command:
+
+     ~$ sudo apt-get install vim     
+Once vim is installed, then: 
+
+     $vim ~/.bashrc
+
+At the end of the file, add the following: (update the jdk version number)
+
+     export JAVA_HOME=/usr/lib/jvm/java-8-oracle  
+     export ONOS_ROOT=~/onos
+     source $ONOS_ROOT/tools/dev/bash_profile
+     export PATH=$KARAF_ROOT/bin:$PATH
+
+close the current terminal and open a new one for the changes to be effective.
+
+#5. Building ONOS
      $cd ~/onos
-     $mvn clean install
+     # pick one of the two methods below to build ONOS
+     $mcis               # faster but without test
+     $mvn clean install  # slower but with test built-in
 When complete, the output should look like the following:
 
     [INFO] --- maven-bundle-plugin:2.5.3:install (default-install) @ onos-branding ---
@@ -101,10 +141,29 @@ When complete, the output should look like the following:
     [INFO] Final Memory: 120M/1453M
     [INFO] ------------------------------------------------------------------------
 
-#6 Running ONOS locally
+#6. Running ONOS locally
 ### Selecting ONOS apps to activate
     $ export ONOS_APPS=drivers,openflow,proxyarp,mobility,fwd
 This will configure ONOS with a set of applications that should be automatically activated on startup.
+### (Optional) Use a file to save all the commands for apps activation
+If we will run ONOS controller in a cluster in the future, then we may want to create a "test" file under the folder of
+
+    onos/tools/test/cells
+
+which the file include the following command:
+
+    export ONOS_NIC = 192.168.52.*
+    export OC1 = "192.168.56.101"
+    export OC2 = "192.168.56.102"
+    export OC3 = "192.168.56.103"
+
+    export ONOS_APPS = "drivers,openflow,fwd,proxyarp,mobility"
+
+OC1-3 are three servers that all installed ONOS as a cluster, if you only have one server with ONOS, then delete OC2 and OC3, also change the ONOS_NIC address as the mask of OC1's IP address. Then run the following to run all the above commands in the file of "test"
+
+    ~/onos/tools/test/cells$ cell test 
+
+
 ### Running ONOS
     $ ok clean
     Creating local cluster configs for IP 10.1.9.247...
@@ -122,6 +181,20 @@ This will configure ONOS with a set of applications that should be automatically
     Hit '<ctrl-d>' or type 'system:shutdown' or 'logout' to shutdown ONOS.
     onos>
 Congratulations! You successfully run ONOS locally!!
+
+Now you can use the following command within ONOS to show all the apps that are currently running actively
+
+    onos> apps -a -s
+
+
+#7. Log into ONOS GUI
+From any web browser, type XXX.XXX.XXX.XXX:8181/onos/ui will lead you in the the ONOS GUI login page. XXX.XXX.XXX.XXX is the IP address of the machine where the ONOS controller is installed. If it is installed locally, you can use the local loopback address of 127.0.0.1
+
+Once the webpage is opened, you use following credentials to log in
+
+    username: karaf
+
+    password: karaf
 
 #Reference:
    https://wiki.onosproject.org/display/ONOS/Installing+and+Running+ONOS
