@@ -1,6 +1,6 @@
 #ONOS
 
-[Installing ONOS](https://github.com/Chunhai/Documentations/wiki/Install-and-Run-ONOS-on-OS-X)
+[Install ONOS](https://github.com/Chunhai/Documentations/wiki/Install-and-Run-ONOS-on-OS-X-and-Ubuntu)
 
 [Build an example Application of ONOS](https://github.com/Chunhai/Documentations/wiki/Build-and-debug-a-new-project-of-ONOS)
 
