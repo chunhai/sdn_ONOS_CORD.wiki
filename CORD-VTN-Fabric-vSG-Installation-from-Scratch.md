@@ -19,6 +19,7 @@ If you need ssh from remote host, it's better to login without password.Please r
 ##3. Install Network-ONOS
     $ git clone https://github.com/openstack/networking-onos.git
     $ cd networking-onos
+    $ sudo apt-get install python-setuptools
     $ sudo python setup.py install
 Edit conf_onos.ini in networking-onos/etc/conf_onos.ini
 
