@@ -11,7 +11,7 @@ then run
 
     ~$ sudo apt-get clean all
     ~$ sudo apt-get update
-    ~$ sudo apt-get install pfring nprobe ntopng-data n2disk cento nbox
+    ~$ sudo apt-get install pfring nprobe ntopng ntopng-data n2disk cento nbox
 
 start ntopng
 
