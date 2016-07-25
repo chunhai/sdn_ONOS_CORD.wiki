@@ -5,7 +5,7 @@ The purpose of this page is to show you how to install the Open Source ntopng tr
    Assuming you have Ubuntu 14.04 LTS operating system, otherwise, change the version number in the command below accordingly.
 
     ~$ wget http://apt-stable.ntop.org/14.04/all/apt-ntop-stable.deb
-    ~$ sudo dpkg -i apt-top-stable.deb
+    ~$ sudo dpkg -i apt-ntop-stable.deb
 
 then run
 
