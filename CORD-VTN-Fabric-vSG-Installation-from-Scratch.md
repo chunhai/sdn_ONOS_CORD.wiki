@@ -260,7 +260,7 @@ The disk space is suggested to set larger than 32GB. I set the vm network interf
 ##2. Install Dependencies
     $ sudo -i     << Better do all the flowing operations under root
     $ apt-get update
-    $ apt-get install -y vim virtualbox openssh-server httpie python-setuptools git 
+    $ apt-get install -y vim virtualbox openssh-server httpie python-setuptools git python-pip
     $ pip install --upgrade httpie
     $ apt-get install -y python-keystoneclient python-novaclient python-glanceclient python-neutronclient
     $ curl -L https://github.com/docker/machine/releases/download/v0.7.0/docker-machine-`uname -s`-`uname -m` > /usr/local/bin/docker-machine && chmod +x /usr/local/bin/docker-machine
