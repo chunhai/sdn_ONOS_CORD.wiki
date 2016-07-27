@@ -10,6 +10,8 @@ The IP address (to be clear, this is control plane ip) in my case is:
     ip: 10.155.136.40
     networkmask: 255.255.255.0
     gateway: 10.155.136.1
+    DNS servers: 4.2.2.2 4.2.2.4
+
 
 ##2. Install Dependencies
     $ sudo apt-get update
