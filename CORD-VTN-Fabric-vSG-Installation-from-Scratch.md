@@ -86,7 +86,7 @@ Edit the local.conf and replace everything in the original file with the followi
     KEYSTONE_BRANCH=stable/liberty
     NEUTRON_BRANCH=stable/liberty
     NOVA_BRANCH=stable/liberty
-Install OpenStack
+Install OpenStack (it takes a while)
 
     $ cd devstack
     $ ./stack.sh
