@@ -145,6 +145,7 @@ This is the same as installation on controller node, jump to Step 4. of previous
 ##3. Install and Configure OVS
 The official document suggests to install 2.3.0 or later. However, it seems that 2.3.* only support lower Linux kernel, so I installed 2.4.0.
 
+    cd 
     $ sudo apt-get install build-essential fakeroot
     $ wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz
     $ tar zxvf openvswitch-2.4.0.tar.gz 
