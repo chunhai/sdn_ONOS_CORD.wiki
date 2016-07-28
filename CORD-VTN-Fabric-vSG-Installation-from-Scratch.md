@@ -25,7 +25,7 @@ If you need ssh from remote host, it's better to login without password.Please r
     $ sudo python setup.py install
 Edit conf_onos.ini in networking-onos/etc/conf_onos.ini
 
-Notice that the ip address below is the address of ONOS VM which runs the ONOS-vtn app
+Notice that the ip address below is the address of ONOS VM which runs the ONOS-vtn app. Pay attention to uncomment the # before url_path, username, and password
 
     # Configuration options for ONOS ML2 Mechanism driver
     [onos]
