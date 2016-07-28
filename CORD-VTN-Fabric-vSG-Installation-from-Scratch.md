@@ -188,6 +188,7 @@ If br-int is not up,
 
     $ sudo ip set link br-int up
 
+############## TO DO:
 Make sure that ONOS user can SSH from ONOS instance to compute nodes with key.
 
 #ONOS SETTINGS
