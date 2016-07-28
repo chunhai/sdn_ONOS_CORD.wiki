@@ -158,7 +158,7 @@ The above dependencies installation depend on the OVS version you are installing
     $ sudo dpkg -i openvswitch-datapath-dkms_2.4.0-1_all.deb 
     $ sudo dpkg -i openvswitch-common_2.4.0-1_amd64.deb
     $ sudo dpkg -i openvswitch-switch_2.4.0-1_amd64.deb 
-Add the following line to /usr/share/openvswitch/scripts/ovs-ctl, right after "set ovsdb-server "$DB_FILE" line. You need to restart the openvswitch-switch service (sudo service openvswitch-switch restart).
+Add the following line to /usr/share/openvswitch/scripts/ovs-ctl, right after "set ovsdb-server "$DB_FILE" line (line 190). You need to restart the openvswitch-switch service (sudo service openvswitch-switch restart).
 
     set "$@" --remote=ptcp:6640
 Check to see port "6640" is in listening state.
