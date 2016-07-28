@@ -101,11 +101,13 @@ The IP addresses in my case are:
     ip: 10.155.136.39
     networkmask: 255.255.255.0
     gateway: 10.155.136.1
+    DNS server: 4.2.2.2 4.2.2.4
 and
 
     ip: 10.155.136.38
     networkmask: 255.255.255.0
     gateway: 10.155.136.1
+    DNS server: 4.2.2.2 4.2.2.4
 
 ##2. Install OpenStack with DevStack
 This is the same as installation on controller node, but with different local.conf file
