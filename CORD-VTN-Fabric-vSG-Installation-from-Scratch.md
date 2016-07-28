@@ -2,7 +2,7 @@ I am deploying multinodes CORD-POD (1 head node and 2 compute nodes) with real f
 
 ![Structure](https://github.com/Chunhai/Documentations/blob/master/Images/VTN.jpg)
 
-#Controller Node
+#Controller Node (or Head Node)
 ##1. Install Ubuntu-14.04.4-server & Configure IP address
 This is beyond the scope of this file, please refer to other materials to install properly.
 The IP address (to be clear, this is control plane ip) in my case is:
