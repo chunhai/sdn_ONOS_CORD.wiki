@@ -174,6 +174,9 @@ Check version
     $ sudo ovs-vsctl show
     cedbbc0a-f9a4-4d30-a3ff-ef9afa813efb
         ovs_version: "2.4.0"
+
+From here to the end of this section is Optional for now, VTN app may create them automatically later. Repeat the process for all compute node.
+
 If there is no br-int by default, create it manually:
     
     $ sudo ovs-vsctl add-br br-int
