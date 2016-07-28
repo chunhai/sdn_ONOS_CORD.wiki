@@ -40,10 +40,10 @@ Notice that the ip address below is the address of ONOS VM which runs the ONOS-v
     $ cd
     $ git clone https://git.openstack.org/openstack-dev/devstack -b stable/liberty
     $ cp devstack/samples/local.conf devstack/
-Edit the local.conf
+Edit the local.conf and replace everything in the original file with the following
 
     [[local|localrc]]
-    HOST_IP=10.155.136.40                 <<<<<<<<<<CHANGE THESE IP ADDRESSES TO YOURS
+    HOST_IP=10.155.136.40                 <<<<<<<<<<CHANGE THESE IP ADDRESSES TO THE CONTROLLER NODE SERVER IP
     SERVICE_HOST=10.155.136.40
     RABBIT_HOST=10.155.136.40
     DATABASE_HOST=10.155.136.40
