@@ -110,7 +110,7 @@ and
     DNS server: 4.2.2.2 4.2.2.4
 
 ##2. Install OpenStack with DevStack
-This is the same as installation on controller node, but with different local.conf file
+This is the same as installation on controller node, jump to Step 4. of previous section, but with different local.conf file
 
     [[local|localrc]]
     HOST_IP=10.155.136.38  <-- local IP
