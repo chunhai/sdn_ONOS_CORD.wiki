@@ -37,6 +37,7 @@ Notice that the ip address below is the address of ONOS VM which runs the ONOS-v
     password = karaf
 
 ##4. Install Openstack with DevStack
+    $ cd
     $ git clone https://git.openstack.org/openstack-dev/devstack -b stable/liberty
     $ cp devstack/samples/local.conf devstack/
 Edit the local.conf
