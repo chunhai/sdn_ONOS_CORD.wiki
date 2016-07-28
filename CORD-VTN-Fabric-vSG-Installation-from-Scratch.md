@@ -40,10 +40,10 @@ Notice that the ip address below is the address of ONOS VM which runs the ONOS-v
     $ cd
     $ git clone https://git.openstack.org/openstack-dev/devstack -b stable/liberty
     $ cp devstack/samples/local.conf devstack/
-Edit the local.conf and replace everything in the original file with the following
+Edit the local.conf and replace everything in the original file with the following. Also pay attention to the <<<<<<< marks, which means you need to change it in the file
 
     [[local|localrc]]
-    HOST_IP=10.155.136.40                 <<<<<<<<<<CHANGE THESE IP ADDRESSES TO THE CONTROLLER NODE SERVER IP
+    HOST_IP=10.155.136.40                 <<<<<<<<<<CHANGE all the IP ADDRESSES to CONTROLLER NODE SERVER IP
     SERVICE_HOST=10.155.136.40
     RABBIT_HOST=10.155.136.40
     DATABASE_HOST=10.155.136.40
@@ -67,7 +67,7 @@ Edit the local.conf and replace everything in the original file with the followi
     # Networks
     Q_ML2_TENANT_NETWORK_TYPE=vxlan
     Q_ML2_PLUGIN_MECHANISM_DRIVERS=onos_ml2
-    Q_PLUGIN_EXTRA_CONF_PATH=/home/server10/networking-onos/etc    <<<<<<<<<<<<<<CHANGE THIS LINE
+    Q_PLUGIN_EXTRA_CONF_PATH=/home/server10/networking-onos/etc    <<<<<<<<<<<<<<CHANGE THIS LINE, server10
     Q_PLUGIN_EXTRA_CONF_FILES=(conf_onos.ini)
     NEUTRON_CREATE_INITIAL_NETWORKS=False
  
