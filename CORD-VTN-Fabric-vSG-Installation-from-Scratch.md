@@ -18,7 +18,7 @@ The IP address (to be clear, this is control plane ip) in my case is:
     $ sudo apt-get install -y vim virtualbox openssh-server 
 If you need ssh from remote host, it's better to login without password.Please refer [LINK](http://www.linuxproblem.org/art_9.html)
 
-##3. Install Network-ONOS
+##3. Install Network-ONOS plugin for OpenStack
     $ git clone https://github.com/openstack/networking-onos.git
     $ cd networking-onos
     $ sudo apt-get install python-setuptools
