@@ -67,7 +67,7 @@ Edit the local.conf and replace everything in the original file with the followi
     # Networks
     Q_ML2_TENANT_NETWORK_TYPE=vxlan
     Q_ML2_PLUGIN_MECHANISM_DRIVERS=onos_ml2
-    Q_PLUGIN_EXTRA_CONF_PATH=/home/server10/networking-onos/etc    <<<<<<<<<<<<<<CHANGE THIS LINE, server10
+    Q_PLUGIN_EXTRA_CONF_PATH=/home/server10/networking-onos/etc    <<<<<<<<<<<<<<CHANGE server10 to your username, you can find it out by typing "pwd" inside the networking-ones/etc folder
     Q_PLUGIN_EXTRA_CONF_FILES=(conf_onos.ini)
     NEUTRON_CREATE_INITIAL_NETWORKS=False
  
