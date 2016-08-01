@@ -147,7 +147,7 @@ When complete, the output should look like the following:
 ### Selecting ONOS apps to activate
     $ export ONOS_APPS=drivers,openflow,proxyarp,mobility,fwd
 This will configure ONOS with a set of applications that should be automatically activated on startup.
-### (Optional) Use a file to save all the commands for apps activation
+### (Optional) Use a file to save all the commands to be ran for apps activation
 If we will run ONOS controller in a cluster in the future, then we may want to create a "test" file under the folder of
 
     onos/tools/test/cells
