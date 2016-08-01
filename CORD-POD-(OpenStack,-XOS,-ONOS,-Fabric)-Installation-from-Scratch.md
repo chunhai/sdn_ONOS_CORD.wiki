@@ -335,6 +335,19 @@ After editing, run
     ~/Applications/config$ onos-netcfg 127.0.0.1 network-cfg.son
 
 
+###### TO DO
+
+Need to manually add dataplane interface and IP address to the compute nodes. Then run the following command in running ONOS controller to see the status:
+
+    onos> cordvtn-nodes
+
+    hostname=OCP-server51, hostMgmtIp=10.155.136.51/24, dpIp=11.0.1.10/24, br-int=of:0000000000000001, dpIntf=eth0, init=INCOMPLETE
+    hostname=OCP-server52, hostMgmtIp=10.155.136.52/24, dpIp=11.0.2.10/24, br-int=of:0000000000000002, dpIntf=eth0, init=INCOMPLETE
+    Total 2 nodes
+
+The init status should be COMPLETE after we set the dataplane ip of the compute nodes.
+
+
 ###### Optional
 
 You can also create dependency service between two subnets so that the hosts in different subnet are able to ping each other.
