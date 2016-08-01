@@ -275,36 +275,36 @@ BTW, at this point, the OpenStack GUI should be able to see the two compute node
         "apps" : {
             "org.opencord.vtn" : {
                 "cordvtn" : {
-                    "privateGatewayMac" : "00:00:00:00:00:01",    <<This is for VM to access to the Internet, can be any value.
+                    "privateGatewayMac" : "00:00:00:00:00:01",    <<for VM to access to the Internet, leave it alone.
                     "publicGateways" : [
                         {
-                            "gatewayIp" : "10.141.192.158",       <<Don't what it is, leave it alone.
-                            "gatewayMac" : "a4:23:05:34:56:78"    <<Don't what it is, leave it alone.
+                            "gatewayIp" : "10.141.192.158",       <<WTF, leave it alone.
+                            "gatewayMac" : "a4:23:05:34:56:78"    <<WTF, leave it alone.
                         }
                     ],
-                    "localManagementIp" : "172.27.0.1/24",        <<This is the VMs control network.
+                    "localManagementIp" : "172.27.0.1/24",        <<VMs control network, leave it alone.
                     "ovsdbPort" : "6640",
                     "ssh" : {
                         "sshPort" : "22",
-                        "sshUser" : "*****",                   << Not sure, maybe ONOS user
-                        "sshKeyFile" : "~/.ssh/id_rsa"         << Change it to yours
+                        "sshUser" : "root",                    << change it to root
+                        "sshKeyFile" : "~/.ssh/id_rsa"         << Change it to your path, default should be fine
                     },
                     "openstack" : {
-                        "endpoint" : "http://10.243.139.46:5000/v2.0/",   << OpenStack Controller IP
+                        "endpoint" : "http://10.243.139.46:5000/v2.0/",   << OpenStack Head/Controller IP
                         "tenant" : "admin",
                         "user" : "admin",
                         "password" : "nova"
                     },
                     "xos" : {
                         "endpoint" : "http://10.155.136.41:80",  << XOS IP, set later
-                        "user" : "padmin@vicci.org",           << Default xos user name
-                        "password" : "letmein"                 << Default xos password
+                        "user" : "padmin@vicci.org",             << Default xos user name, LIA
+                        "password" : "letmein"                   << Default dos password, LIA
                     },
                     "nodes" : [
                         {
-                            "hostname" : "server8-PowerEdge-R730",   << Check the hostname of compute node1
+                            "hostname" : "server8-PowerEdge-R730",   << hostname of compute node1, check OpenStack GUI
                             "hostManagementIp" : "10.155.136.38/24", << Compute node1 IP
-                            "dataPlaneIp" : "11.0.1.10/24",        << IP of dataPlaneInterface
+                            "dataPlaneIp" : "11.0.1.10/24",          << IP of dataPlaneInterface
                             "dataPlaneIntf" : "eth1",                << Interface that is connected with the fabric network (dataPlaneInterface)
                             "bridgeId" : "of:0000000000000001"       << OVS bridge ID
                          },
