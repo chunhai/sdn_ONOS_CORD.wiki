@@ -4,6 +4,7 @@
    for OS X, skip this step
 
     ~$ sudo apt-get update
+    ~$ sudo apt-get -y install vim openssh-server git
 
 #1. Getting ONOS source code
     ~$ git clone http://gerrit.onosproject.org/onos
