@@ -43,7 +43,7 @@ The second step above may prompt for the installation of python-software-propert
 
      $vim ~/.bash_profile
 
-At the end of the file, add the following: 
+At the end of the file, add the following: (update the jdk version number below, i.e. jdk1.8.0_65.jdk)
 
      export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_65.jdk/Contents/Home  
      export PATH=$JAVA_HOME/bin:$PATH
@@ -61,7 +61,7 @@ Once vim is installed, then:
 
      $vim ~/.bashrc
 
-At the end of the file, add the following: (update the jdk version number)
+At the end of the file, add the following: 
 
      export JAVA_HOME=/usr/lib/jvm/java-8-oracle  
      export ONOS_ROOT=~/onos
