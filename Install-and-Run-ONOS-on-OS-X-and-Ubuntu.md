@@ -1,5 +1,6 @@
 #0. Update Kernel
-   for installation on Ubuntu, update the kernel first. 
+   for installation on Ubuntu, update the kernel first. Also, if you plan to install the ONOS inside of a Ubuntu VM on top of a server. Do not forget to install vim, openssl-server, git on the Guest Ubuntu VM.
+
    for OS X, skip this step
 
     ~$ sudo apt-get update
