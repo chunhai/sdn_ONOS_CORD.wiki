@@ -15,7 +15,7 @@ The IP address (to be clear, this is control plane ip) in my case is:
 
 ##2. Install Dependencies
     $ sudo apt-get update
-    $ sudo apt-get install -y vim virtualbox openssh-server 
+    $ sudo apt-get install -y vim virtualbox openssh-server git
 If you need ssh from remote host, it's better to login without password.Please refer [LINK](http://www.linuxproblem.org/art_9.html)
 
 ##3. Install Network-ONOS plugin for OpenStack
