@@ -144,6 +144,13 @@ This is the same as installation on controller node, directly jump to Step 4 of 
     KEYSTONE_BRANCH=stable/liberty
     NEUTRON_BRANCH=stable/liberty
 
+Install OpenStack (it takes a while, less than the head node, but still roughly 10mins)
+
+    $ cd devstack
+    $ ./stack.sh
+
+keep the ssh session open, otherwise it cannot finish the installation. If it happens, run ./uninstall.sh and also ./clean.sh, then try ./stack.sh again.
+
 ##3. Install and Configure OVS
 The official document suggests to install 2.3.0 or later. However, it seems that 2.3.* only support lower Linux kernel, so I installed 2.4.0.
 
@@ -177,12 +184,6 @@ Check version
     cedbbc0a-f9a4-4d30-a3ff-ef9afa813efb
         ovs_version: "2.4.0"
 
-Install OpenStack (it takes a while, less than the head node, but still roughly 10mins)
-
-    $ cd devstack
-    $ ./stack.sh
-
-keep the ssh session open, otherwise it cannot finish the installation. If it happens, run ./uninstall.sh and also ./clean.sh, then try ./stack.sh again.
 
 Notice: repeat the same process for all compute nodes
 
