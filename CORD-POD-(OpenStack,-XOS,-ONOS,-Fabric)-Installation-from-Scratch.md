@@ -169,9 +169,19 @@ Install ovs, it takes a while to run the fakeroot debian/rules binary command (~
     $ sudo dpkg -i openvswitch-datapath-dkms_2.4.0-1_all.deb 
     $ sudo dpkg -i openvswitch-common_2.4.0-1_amd64.deb
     $ sudo dpkg -i openvswitch-switch_2.4.0-1_amd64.deb 
-Add the following line to /usr/share/openvswitch/scripts/ovs-ctl, (need cd / to get to root folder first), right after "set ovsdb-server "$DB_FILE" line (line 190). You need to restart the openvswitch-switch service (sudo service openvswitch-switch restart).
+Add the following line to the ovs-ctl file at /usr/share/openvswitch/scripts/ovs-ctl, 
+
+    $ cd / 
+    $ sudo vim /usr/share/openvswitch/scripts/ovs-ctl
+
+right after "set ovsdb-server "$DB_FILE" line (line 190). 
 
     set "$@" --remote=ptcp:6640
+
+You need to restart the openvswitch-switch service 
+
+    sudo service openvswitch-switch restart
+
 Check to see port "6640" is in listening state.
 
     $ netstat -ntl
