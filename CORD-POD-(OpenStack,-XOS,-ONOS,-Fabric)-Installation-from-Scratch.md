@@ -277,7 +277,7 @@ Edit network-cfg.json under Applications/network/, if it does not exist, create 
 
 In your cell file, activate the following apps.
 
-    ONOS_APPS=drivers,drivers.ovsdb,openflow-base,lldpprovider,cordvtn
+    ONOS_APPS=drivers,drivers.ovsdb,openflow-base,lldpprovider
 Then manually install and activate org.opencord.config and org.opencord.vtn. Firstly, you need to git these two projects from [OPENCORD](https://gerrit.opencord.org/#/admin/projects/)and build them to generate oar files, then:
 
     $ onos-app 127.0.0.1 install config/target/cord-config-1.1-SNAPSHOT.oar
