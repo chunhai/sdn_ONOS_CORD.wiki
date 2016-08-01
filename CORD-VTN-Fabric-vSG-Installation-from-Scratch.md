@@ -91,7 +91,7 @@ Install OpenStack (it takes a while)
     $ cd devstack
     $ ./stack.sh
 
-keep the ssh session open, otherwise it cannot finish the installation. If it happens, run ./uninstall.sh and also ./clean.sh
+keep the ssh session open, otherwise it cannot finish the installation. If it happens, run ./uninstall.sh and also ./clean.sh, then try ./stack.sh again.
 
 # Compute Node
 ##1. Install Ubuntu-14.04.4-server & Configure IP addresses
