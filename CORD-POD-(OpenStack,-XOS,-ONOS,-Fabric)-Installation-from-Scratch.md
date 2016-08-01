@@ -161,6 +161,8 @@ The official document suggests to install 2.3.0 or later. However, it seems that
     $ sudo apt-get install debhelper autoconf automake libssl-dev bzip2 openssl graphviz python-all procps python-qt4 python-zopeinterface python-twisted-conch libtool
 The above dependencies installation depend on the OVS version you are installing. You should check the build dependencies listed under "Build-Depends:" near the top of debian/control.
 
+Install ovs, it takes a while to run the fakeroot debian/rules binary command (~20mins)
+
     $ cd openvswitch-2.4.0/
     $ fakeroot debian/rules binary
     $ cd ..
