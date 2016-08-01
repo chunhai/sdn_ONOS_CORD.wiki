@@ -178,8 +178,30 @@ Check version
         ovs_version: "2.4.0"
 
 ############## Notice:  ###############
-Make sure that the ONOS-vtn VM/node can SSH to compute nodes WITHOUT key. Basically, we need to allow ONOS-vtn VM to SSH into the TWO compute nodes as well as THE HEAD/CONTROLLER node without ssh key. To do that, follow the link below: http://www.linuxproblem.org/art_9.html
+Make sure that the ONOS-vtn VM/node can SSH to compute nodes WITHOUT key. Basically, we need to allow ONOS-vtn VM to SSH into the TWO compute nodes (as both user and root) as well as THE HEAD/CONTROLLER node (as both user and root) without ssh key. 
 
+(1) As a user, quite straightforward, just follow this link: http://www.linuxproblem.org/art_9.html
+(2) As root, follow this:
+
+    first login the server to be set up for remote SSH without key (root mode), modify the config file at /etc/ssh/sshd_config
+
+    sudo vim /etc/ssh/sshd_config
+
+    At Line 28, comment: PermitRootLogin without-password, then add a new line below: PermitRootLogin yes
+
+then create a login password for root: 
+
+    sudo passwd
+
+enter a password you would like to use ("server" in my case). Then restart the ssh service
+    
+    sudo service ssh restart
+
+then follow the same process as the user mode set up in the (1), except changing login user as root
+
+
+
+############## Optional
 From here to the end of this section is Optional for now, VTN app may create them automatically later. Repeat the process for all compute node.
 
 If there is no br-int by default, create it manually:
