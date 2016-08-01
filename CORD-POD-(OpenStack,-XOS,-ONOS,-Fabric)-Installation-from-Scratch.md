@@ -177,8 +177,8 @@ Check version
     cedbbc0a-f9a4-4d30-a3ff-ef9afa813efb
         ovs_version: "2.4.0"
 
-############## Notice:
-Make sure that ONOS user can SSH from ONOS-vtn instance to compute nodes without key. Basically, we would like ONOS-vtn VM can SSH to the two compute nodes as well as the head/controller node without key. To do that, follow the following link: http://www.linuxproblem.org/art_9.html
+############## Notice:  ###############
+Make sure that the ONOS-vtn VM/node can SSH to compute nodes WITHOUT key. Basically, we need to allow ONOS-vtn VM to SSH into the TWO compute nodes as well as THE HEAD/CONTROLLER node without ssh key. To do that, follow the link below: http://www.linuxproblem.org/art_9.html
 
 From here to the end of this section is Optional for now, VTN app may create them automatically later. Repeat the process for all compute node.
 
