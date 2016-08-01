@@ -183,11 +183,14 @@ Make sure that the ONOS-vtn VM/node can SSH to compute nodes WITHOUT key. Basica
 (1) As a user, quite straightforward, just follow this link: http://www.linuxproblem.org/art_9.html
 (2) As root, follow this:
 
-    first login the server to be set up for remote SSH without key (root mode), modify the config file at /etc/ssh/sshd_config
+first login the server to be set up for remote SSH without key (root mode), modify the config file at /etc/ssh/sshd_config
 
     sudo vim /etc/ssh/sshd_config
 
-    At Line 28, comment: PermitRootLogin without-password, then add a new line below: PermitRootLogin yes
+At Line 28, comment: PermitRootLogin without-password, then add a new line below: PermitRootLogin yes
+
+    #PermitRootLogin without-password
+    PermitRootLogin yes
 
 then create a login password for root: 
 
