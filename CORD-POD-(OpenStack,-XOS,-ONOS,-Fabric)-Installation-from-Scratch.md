@@ -88,7 +88,7 @@ Edit the local.conf and replace everything in the original file with the followi
     KEYSTONE_BRANCH=stable/liberty
     NEUTRON_BRANCH=stable/liberty
     NOVA_BRANCH=stable/liberty
-Install OpenStack (it takes a while)
+Install OpenStack (it takes a while, about 30mins)
 
     $ cd devstack
     $ ./stack.sh
@@ -177,8 +177,14 @@ Check version
     cedbbc0a-f9a4-4d30-a3ff-ef9afa813efb
         ovs_version: "2.4.0"
 
-############# Notice: repeat the same process for all compute nodes
+Install OpenStack (it takes a while, less than the head node, but still roughly 10mins)
 
+    $ cd devstack
+    $ ./stack.sh
+
+keep the ssh session open, otherwise it cannot finish the installation. If it happens, run ./uninstall.sh and also ./clean.sh, then try ./stack.sh again.
+
+Notice: repeat the same process for all compute nodes
 
 
 ############## Notice:  ###############
