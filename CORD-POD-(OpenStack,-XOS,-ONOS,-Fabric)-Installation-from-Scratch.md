@@ -221,7 +221,38 @@ If br-int is not up,
 
 
 
-#ONOS SETTINGS
+#ONOS-vtn INSTALLATION and SETTINGS
+
+##1. Install and activate ONOS-vtn app
+
+Manually install and activate org.opencord.config and org.opencord.vtn. Firstly, you need to git these two projects from [OPENCORD](https://gerrit.opencord.org/#/admin/projects/) (click config and vtn links, and run the both git clone commands shown on the top)
+
+    cd 
+    ~$ git clone https://gerrit.opencord.org/config
+    ~$ git clone https://gerrit.opencord.org/vtn
+
+Then get in each of the two folders (config and vtn), and run mcis
+
+    mcis
+
+repeat for the vtn folder. 
+
+In your cell file, activate the following apps. Or directly run the following command:
+
+    export ONOS_APPS=drivers,drivers.ovsdb,openflow-base,lldpprovider
+
+Then start ONOS. (because the following two onos-app install commands need to be installed while ONOS is running)
+
+   ok clean 
+
+Then open a new terminal ssh into the ONOS-vtn VM, then run the following to install the two ONOS/OpenCord apps (you can also do this through ONOS GUI assuming you already git clone the .oar files)
+
+    $ onos-app 127.0.0.1 install config/target/cord-config-1.1-SNAPSHOT.oar
+    $ onos-app 127.0.0.1 install vtn/target/vtn-1.1-SNAPSHOT.oar
+    $ onos-app 127.0.0.1 activate org.opencord.vtn
+
+
+##2. Edit ONOS-vtn configuration file
 Edit network-cfg.json under Applications/network/, if it does not exist, create one. You may also need to be familiar with segmentrouting cfg file before start.
 
     network-cfg.json
@@ -275,29 +306,6 @@ Edit network-cfg.json under Applications/network/, if it does not exist, create 
         }
     }
 
-In your cell file, activate the following apps. Or directly run the following command:
-
-    export ONOS_APPS=drivers,drivers.ovsdb,openflow-base,lldpprovider
-
-Then manually install and activate org.opencord.config and org.opencord.vtn. Firstly, you need to git these two projects from [OPENCORD](https://gerrit.opencord.org/#/admin/projects/) (click config and vtn links, and run the both git clone commands shown on the top)
-
-    cd 
-    ~$ git clone https://gerrit.opencord.org/config
-    ~$ git clone https://gerrit.opencord.org/vtn
-
-Then get in each of the two folders (config and vtn), and run mcis
-
-    mcis
-
-repeat for the vtn folder. Make sure you have run the export ONOS_APPS=drivers,drivers.ovsdb,... command shown above. Then start ONOS. (because the following two onos-app install commands need to be ran while ONOS is running)
-
-   ok clean 
-
-Then open a new terminal ssh into the ONOS-vtn VM, then run the following to install the two ONOS/OpenCord apps (you can also do this through ONOS GUI assuming you already git clone the .oar files)
-
-    $ onos-app 127.0.0.1 install config/target/cord-config-1.1-SNAPSHOT.oar
-    $ onos-app 127.0.0.1 install vtn/target/vtn-1.1-SNAPSHOT.oar
-    $ onos-app 127.0.0.1 activate org.opencord.vtn
 
 You can also create dependency service between two subnets so that the hosts in different subnet are able to ping each other.
  
