@@ -280,7 +280,6 @@ Edit network-cfg.json under Applications/config/, if it does not exist, create o
 
 BTW, at this point, the OpenStack GUI should be able to see the two compute nodes. Because we will need to get the compute node host name from the GUI. If you cannot see the compute nodes, uninstall openstack on the compute nodes () and reinstall openstack on the compute node.
 
-    network-cfg.json
     {
         "apps" : {
             "org.opencord.vtn" : {
@@ -331,6 +330,12 @@ BTW, at this point, the OpenStack GUI should be able to see the two compute node
         }
     }
 
+After editing, run
+
+    ~/Applications/config$ onos-netcfg 127.0.0.1 network-cfg.son
+
+
+###### Optional
 
 You can also create dependency service between two subnets so that the hosts in different subnet are able to ping each other.
  
