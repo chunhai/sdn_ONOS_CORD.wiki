@@ -221,21 +221,21 @@ If br-int is not up,
 
 
 
-#ONOS-vtn INSTALLATION and SETTINGS
+#ONOS-vtn Installation and Settings
 
 ##1. Install and activate ONOS-vtn app
 
-Manually install and activate org.opencord.config and org.opencord.vtn. Firstly, you need to git these two projects from [OPENCORD](https://gerrit.opencord.org/#/admin/projects/) (click config and vtn links, and run the both git clone commands shown on the top)
+Log into the ONOS-vtn VM. Manually install and activate org.opencord.config and org.opencord.vtn. Firstly, you need to git these two projects from [OPENCORD](https://gerrit.opencord.org/#/admin/projects/) (click config and vtn links, and run the both git clone commands shown on the top)
 
     cd 
     ~$ git clone https://gerrit.opencord.org/config
     ~$ git clone https://gerrit.opencord.org/vtn
 
-Then get in each of the two folders (config and vtn), and run mcis
+Then get in each of the two folders (config and vtn), and run the mcid command.
 
     mcis
 
-repeat for the vtn folder. 
+repeat this command running inside of the vtn folder. 
 
 In your cell file, activate the following apps. Or directly run the following command:
 
@@ -253,7 +253,9 @@ Then open a new terminal ssh into the ONOS-vtn VM, then run the following to ins
 
 
 ##2. Edit ONOS-vtn configuration file
-Edit network-cfg.json under Applications/network/, if it does not exist, create one. You may also need to be familiar with segmentrouting cfg file before start.
+Edit network-cfg.json under Applications/config/, if it does not exist, create one. You may also need to be familiar with segmentrouting cfg file before start.
+
+BTW, at this point, the OpenStack GUI should be able to see the two compute nodes. Because we will need to get the compute node host name from the GUI. If you cannot see the compute nodes, uninstall openstack on the compute nodes () and reinstall openstack on the compute node.
 
     network-cfg.json
     {
