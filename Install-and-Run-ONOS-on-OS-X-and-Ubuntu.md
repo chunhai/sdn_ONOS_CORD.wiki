@@ -159,7 +159,10 @@ which the file include the following command:
     export OC2="192.168.56.102"
     export OC3="192.168.56.103"
 
-    export ONOS_APPS="drivers,openflow,fwd,proxyarp,mobility"
+    <<<< if you are running ONOS-vtn, use this one:
+    export ONOS_APPS="drivers,drivers.ovsdb,openflow-base,lldpprovider"
+    <<<< if you are running ONOS-sr, use this one:
+    export ONOS_APPS="drivers,openflow-base,netcfghostprovider,netcfglinksprovider,segmentrouting"
 
 OC1-3 are three servers that all installed ONOS as a cluster, if you only have one server with ONOS, then delete OC2 and OC3, also change the ONOS_NIC address as the mask of OC1's IP address. Then run the following to run all the above commands in the file of "test"
 
