@@ -29,7 +29,7 @@ The files mentioned above include all the instructions on the WiKi, see details 
  
 Attention: You need to re-plugin the cables of switches whenever reinstalling the ofdpa package.
 
-#### Optional
+#### (Optional:)
 To accelerate the process of ssh into all 4 switches and run ofdpa.sh and indigo.sh files, we can create two simple scripts and run them anywhere (e.g. on your personal laptop). Assuming you have allowed the ssh to the switches without key
 
 Script 1: accton-fabric1-ofdpa-all.sh
