@@ -154,8 +154,8 @@ If we will run ONOS controller in a cluster in the future, then we may want to c
 
 which the file include the following command:
 
-    export ONOS_NIC=192.168.52.*
-    export OC1="192.168.56.101"  <<<<<<< your ONOS-vtn VM IP
+    export ONOS_NIC=192.168.52.*  <<<<<< mask of the ip below
+    export OC1="192.168.56.101"  <<<<<<< your ONOS-vtn or -sr VM IP
     export OC2="192.168.56.102"
     export OC3="192.168.56.103"
 
