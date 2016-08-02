@@ -266,7 +266,7 @@ In your cell file (under ~/onos/tools/test/cells, vim test), activate the follow
 
 Then start ONOS. (because the following two onos-app install commands need to be installed while ONOS is running)
 
-   ok clean 
+    ok clean 
 
 Then open a new terminal ssh into the ONOS-vtn VM, then run the following to install the two ONOS/OpenCord apps (you can also do this through ONOS GUI assuming you already git clone the .oar files)
 
