@@ -260,9 +260,9 @@ Then get in each of the two folders (config and vtn), and run the mcid command.
 
 repeat this command running inside of the vtn folder. 
 
-In your cell file, activate the following apps. Or directly run the following command:
+In your cell file (under ~/onos/tools/test/cells, vim test), activate the following apps (then run cell test). Or directly run the following command:
 
-    export ONOS_APPS=drivers,drivers.ovsdb,openflow-base,lldpprovider
+    export ONOS_APPS="drivers,drivers.ovsdb,openflow-base,lldpprovider"
 
 Then start ONOS. (because the following two onos-app install commands need to be installed while ONOS is running)
 
