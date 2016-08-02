@@ -15,12 +15,15 @@ Besides, add a route manually in eth1 settings. For example, in the above case, 
 Similar settings in the other compute node server.
 
 #Set up the switches
-In one terminal: 
+In one terminal within the switch: 
 
     $ ./ofdpa.sh
-Open another terminal: 
 
-    $ ./indigo.sh ONOS_IP
+Then unplug and replug all the cables of all the switches, and make sure all lights turned green. Especially the the cables connect to compute nodes, may need to plug in with strong force to lit the light.
+
+Open another terminal within the switch: 
+
+    $ ./indigo.sh ONOS_sr_IP  <<<<<<<< change the ONOS_sr_IP to the ONOS-sr controller VM IP address
 
 The files mentioned above include all the instructions on the WiKi, see details on [HardSwitchInstallation](https://wiki.onosproject.org/display/ONOS/Hardware+Switch+Installation+Guide)
  
