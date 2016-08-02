@@ -32,23 +32,23 @@ Copy netcfg-cfg.json (as below) into the folder of /Applications/config, locally
 
     {
         "ports" : {
-        "of:0000000000000017/33" : {
+        "of:0000000000000017/33" : {   <<<< meaning assign the switch of dpid 17's port 33's IP to be 11.0.2.254
             "interfaces" : [
             {
-                "ips" : [ "11.0.2.254/24" ]
+                "ips" : [ "11.0.2.254/24" ]  <<< be consistent with what you set in compute node IP route
             }
             ]
         },
-        "of:0000000000000018/33" : {
+        "of:0000000000000018/33" : {  <<<< here too
             "interfaces" : [
             {
-                "ips" : [ "11.0.1.254/24" ]
+                "ips" : [ "11.0.1.254/24" ]  <<<< here too
             }
             ]
         }
         },
         "devices" : {
-            "of:0000000000000017" : {
+            "of:0000000000000017" : {   <<<< dpid of the leaf switch
                 "segmentrouting" : {
                     "name" : "Leaf-R1",
                     "nodeSid" : 101,
@@ -58,7 +58,7 @@ Copy netcfg-cfg.json (as below) into the folder of /Applications/config, locally
                     "adjacencySids" : []
                 }
             },
-            "of:0000000000000018" : {
+            "of:0000000000000018" : {       <<<< another leaf
                 "segmentrouting" : {
                     "name" : "Leaf-R2",
                     "nodeSid" : 102,
@@ -68,7 +68,7 @@ Copy netcfg-cfg.json (as below) into the folder of /Applications/config, locally
                     "adjacencySids" : []
                 }
             },
-            "of:0000000000000019" : {
+            "of:0000000000000019" : {    <<<< spine 
                 "segmentrouting" : {
                     "name" : "Spine-R1",
                     "nodeSid" : 103,
@@ -78,7 +78,7 @@ Copy netcfg-cfg.json (as below) into the folder of /Applications/config, locally
                     "adjacencySids" : []
                 }
             },
-            "of:0000000000000010" : {
+            "of:0000000000000010" : {   <<<< another spine
                 "segmentrouting" : {
                     "name" : "Spine-R2",
                     "nodeSid" : 104,
@@ -90,13 +90,13 @@ Copy netcfg-cfg.json (as below) into the folder of /Applications/config, locally
             }
         },
         "hosts" : {
-            "00:0e:1e:97:06:22/-1" : {
+            "00:0e:1e:97:06:22/-1" : {   <<<< change the mac to the compute node's mac associated with the data plane ip
                 "basic": {
                     "ips": ["11.0.2.10"],
-                    "location": "of:0000000000000017/33"
+                    "location": "of:0000000000000017/33"  <<< update this 
                 }
             },
-            "00:0e:1e:97:04:52/-1" : {
+            "00:0e:1e:97:04:52/-1" : {   <<< same here
                 "basic": {
                     "ips": ["11.0.1.10"],
                     "location": "of:0000000000000018/33"
