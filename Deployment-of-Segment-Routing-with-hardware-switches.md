@@ -151,3 +151,37 @@ Then, run ONOS:
 Push the configure file again if necessary (note: the ip address is the address of the machine which runs the ONOS for segment routing, if it is local, then use 127.0.0.1)
     
     $ onos-netcfg 127.0.0.1 netcfg-cfg.json
+
+Now you should have successfully installed ONOS-sr and configured the fabric
+
+# Verification
+
+##1. First of all, make sure the correct number of flow rules are installed in ONOS. To view this, log in the ONOS-sr GUI
+
+    http://10.155.136.58:8181/onos/ui/login.html   <<<< change the IP to your ONOS-sr server/VM IP
+    user: karaf
+    password: karaf
+
+and in the top right corner: "ONOS Summary" section, the number of flows should be 78. If it is less than this, you need to:
+
+    (1) re-run the ./ofdpa.sh
+    (2) re-plug all the cables
+    (3) re-run the ./indigo.sh ONOS_sr_IP
+    (4) refresh the ONOS-sr GUI
+
+##2. Ping from one compute node to another through fabric
+Now we can verify if one compute node server can ping another compute node server (under a different leaf) going through the fabric. Log in one of the compute node server, then ping the other (force through interface ):
+
+    ping -I eth2 11.0.2.10 <<<<< eth2 is your dataplane interface of your compute node, change the IP to what ever you use
+
+If the ping does not work, check the route table of the server: netstat -nr. Make sure the route to that node is available (remember we manually added a static route when we set up the server IP address, right?)
+
+    server51@OCP-server51:~$ netstat -nr
+    Kernel IP routing table
+    Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
+    0.0.0.0         10.155.136.1    0.0.0.0         UG        0 0          0 eth1
+    10.155.136.0    0.0.0.0         255.255.255.0   U         0 0          0 eth1
+    11.0.1.0        0.0.0.0         255.255.255.0   U         0 0          0 eth2
+    11.0.2.0        11.0.1.254      255.255.255.0   UG        0 0          0 eth2
+    192.168.122.0   0.0.0.0         255.255.255.0   U         0 0          0 virbr0
+     
