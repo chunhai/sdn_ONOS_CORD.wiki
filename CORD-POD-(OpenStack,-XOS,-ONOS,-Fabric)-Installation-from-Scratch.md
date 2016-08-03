@@ -268,7 +268,7 @@ Then start ONOS. (because the following two onos-app install commands need to be
 
     ok clean 
 
-Then open a new terminal ssh into the ONOS-vtn VM, then run the following to install the two ONOS/OpenCord apps (you can also do this through ONOS GUI assuming you already git clone the .oar files)
+Then open a new terminal ssh into the ONOS-vtn VM, then run the following to install the two ONOS/OpenCord apps (you can also do this through ONOS GUI assuming you already git clone the .oar files). (Note: for ONOS-sr, we do not need to manually install sr app because it is already included. However, for vtn, it is outside of default onos app, so we need to manually install)
 
     $ onos-app 127.0.0.1 install config/target/cord-config-1.1-SNAPSHOT.oar
     $ onos-app 127.0.0.1 install vtn/target/vtn-1.1-SNAPSHOT.oar
