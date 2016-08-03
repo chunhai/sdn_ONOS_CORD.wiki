@@ -354,6 +354,69 @@ The init status of the two compute nodes should be COMPLETE after we set the dat
 Also, if you log in OpenStack GUI, you should see the status of the two nova-compute nodes should be UP.
 
 
+### Debug
+
+if your OpenStack nova-compute nodes status in OpenStack GUI are shown as down, you can try to rejoin these nodes by
+
+    server52@OCP-server52:~/devstack$ ./rejoin-stack.sh
+
+If it does not work, then try unstack, clean, then reinstall the OpenStack on these compute nodes
+
+    server52@OCP-server52:~/devstack$ ./unstack.sh
+    server52@OCP-server52:~/devstack$ ./clean.sh
+    server52@OCP-server52:~/devstack$ ./stack.sh   <<<< takes about 10mins to install
+
+After you re-install OpenStack on compute nodes, you need to re-set the ovs controller to the br-int within the node.
+
+    server51@OCP-server51:~$ sudo ovs-vsctl set-controller br-int tcp:10.155.136.57:6653  <<< change the IP address to your ONOS-vtn VM IP address
+
+Then you can verify the OVS controller is correctly attached by:
+
+    server51@OCP-server51:~$ sudo ovs-vsctl show
+
+    33e91aed-27e7-4cd1-91c5-a073f48c8735
+    Bridge br-int
+        Controller "tcp:10.155.136.57:6653"
+            is_connected: true
+        fail_mode: secure
+        Port "eth2"
+            Interface "eth2"
+        Port vxlan
+            Interface vxlan
+                type: vxlan
+                options: {key=flow, remote_ip=flow}
+        Port br-int
+            Interface br-int
+    ovs_version: "2.4.0"
+    
+Then go back to ONOS-vtn active running terminal, and check the status of the two nodes:
+
+    onos> cordvtn-nodes
+
+    hostname=OCP-server51, hostMgmtIp=10.155.136.51/24, dpIp=11.0.1.10/24, br-int=of:0000000000000001, dpIntf=eth2, init=COMPLETE
+    hostname=OCP-server52, hostMgmtIp=10.155.136.52/24, dpIp=11.0.2.10/24, br-int=of:0000000000000002, dpIntf=eth2, init=COMPLETE
+    Total 2 nodes
+
+Also you can check the individual compute node's status by:
+
+    onos> cordvtn-node-check OCP-server51
+
+    Current state : COMPLETE
+    br-int created and connected to ONOS : OK (of:0000000000000001)
+    VXLAN interface added to br-int : OK
+    Data plane interface is added to br-int and enabled : OK (eth2)
+    IP flushed from data plane interface : OK (eth2)
+    Data plane IP added to br-int : OK (11.0.1.10/24)
+    Local management IP added to br-int : OK (172.27.0.1/24)
+
+    [DEBUG]
+    of:0000000000000001 available=true driver=ovs {managementAddress=10.155.136.51, protocol=OF_13, channelId=10.155.136.51:43310}
+    port=LOCAL state=enabled {portName=br-int, portMac=7c:fe:90:bf:a1:30}
+    port=1 state=enabled {portName=vxlan, portMac=b2:21:a5:f1:59:64}
+    port=2 state=enabled {portName=eth2, portMac=7c:fe:90:bf:a1:30}
+
+This should complete the onos-vtn set up
+
 ###### Optional
 
 You can also create dependency service between two subnets so that the hosts in different subnet are able to ping each other.
