@@ -170,6 +170,16 @@ and in the top right corner: "ONOS Summary" section, the number of flows should 
     (3) re-run the ./indigo.sh ONOS_sr_IP  <<<<<< do not forget the IP address
     (4) refresh the ONOS-sr GUI
 
+If your flow rules are much less (e.g. 16), it is very likely the netcfg-cfg.json was not pushed to ONOS controller. You can check by run netcfg in the terminal where ONOS-sr is actively running. It should display the netcfg-cfg.json file after you run the command. 
+
+    onos> netcfg
+
+If not, push the netcfg-cfg.json file again: (open a new terminal and log into the onos-sr VM)
+
+    $ onos-netcfg 127.0.0.1 Applications/config/netcfg-cfg.json
+
+After all, you may need to repeat the above (1)-(4) steps until you have see 78 flow rules in ONOS-sr GUI.
+
 
 ##2. Ping from one compute node to another through fabric
 Now we can verify if one compute node server can ping another compute node server (under a different leaf) going through the fabric. Log in one of the compute node server, then ping the other (force through interface ):
