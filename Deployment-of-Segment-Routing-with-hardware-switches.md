@@ -148,9 +148,9 @@ Then, run ONOS:
   
     $ ok clean
 
-Push the configure file again if necessary (note: the ip address is the address of the machine which runs the ONOS for segment routing, if it is local, then use 127.0.0.1)
+Push the configure file again if necessary (note: the ip address is the address of the machine which runs the ONOS for segment routing, if it is local (meaning you already log in the onos-sr VM), then use 127.0.0.1)
     
-    $ onos-netcfg 127.0.0.1 netcfg-cfg.json
+    $ onos-netcfg 127.0.0.1 Applications/config/netcfg-cfg.json
 
 Now you should have successfully installed ONOS-sr and configured the fabric
 
