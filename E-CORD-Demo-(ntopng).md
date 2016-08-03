@@ -1,4 +1,4 @@
- Prerequisites : ONOS (fabric, VTN) running successfully.
+ Prerequisites : ONOS (fabric, VTN) are running successfully, ntopng is installed in the target VM .
 
 # Fabric ONOS
 
@@ -94,7 +94,7 @@ Add VLAN in the configure file
 # VTN ONOS
 
 Push two flow rules to ONOS manually
-## 1
+## The first one
     {
       "priority": 60000,
       "timeout": 0,
