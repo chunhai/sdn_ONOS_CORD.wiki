@@ -274,6 +274,8 @@ Then open a new terminal ssh into the ONOS-vtn VM, then run the following to ins
     $ onos-app 127.0.0.1 install vtn/target/vtn-1.1-SNAPSHOT.oar
     $ onos-app 127.0.0.1 activate org.opencord.vtn
 
+Notice: everytime you run ONOS-vtn (okey clean), you need to run the above vtn app install and activate command.
+
 After activation, you should be able to see the vtn app installed in the ONOS-vtn GUI application tab
 
 ##2. Edit ONOS-vtn configuration file
