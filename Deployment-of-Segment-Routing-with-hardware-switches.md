@@ -167,7 +167,7 @@ and in the top right corner: "ONOS Summary" section, the number of flows should 
     Note: before doing the following, make sure ones-sr is up and running (cell test, ok clean)
     (1) re-run the ./ofdpa.sh
     (2) re-plug all the cables
-    (3) re-run the ./indigo.sh ONOS_sr_IP
+    (3) re-run the ./indigo.sh ONOS_sr_IP  <<<<<< do not forget the IP address
     (4) refresh the ONOS-sr GUI
 
 
