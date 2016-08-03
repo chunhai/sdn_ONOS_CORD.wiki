@@ -274,6 +274,7 @@ Then open a new terminal ssh into the ONOS-vtn VM, then run the following to ins
     $ onos-app 127.0.0.1 install vtn/target/vtn-1.1-SNAPSHOT.oar
     $ onos-app 127.0.0.1 activate org.opencord.vtn
 
+After activation, you should be able to see the vtn app installed in the ONOS-vtn GUI application tab
 
 ##2. Edit ONOS-vtn configuration file
 Edit network-cfg.json under Applications/config/, if it does not exist, create one. You may also need to be familiar with segmentrouting cfg file before start.
@@ -332,20 +333,23 @@ BTW, at this point, the OpenStack GUI should be able to see the two compute node
 
 After editing, run
 
-    ~/Applications/config$ onos-netcfg 127.0.0.1 network-cfg.son
+    ~/Applications/config$ onos-netcfg 127.0.0.1 network-cfg.json
 
 
-###### TO DO
+### Check ONOS-vtn Status
 
-Need to manually add dataplane interface and IP address to the compute nodes. Then run the following command in running ONOS controller to see the status:
+Need to manually add dataplane interface and IP address to the compute nodes. But you should have done this when you set up the fabric and install the ONOS-sr. Please refer to this link to have ONOS-sr set up and running first . [LINK] (https://github.com/Chunhai/Documentations/wiki/Deployment-of-Segment-Routing-with-hardware-switches)
 
-    onos> cordvtn-nodes
+Then run the following command in the actively running ONOS-vtn controller terminal to see the status:
 
-    hostname=OCP-server51, hostMgmtIp=10.155.136.51/24, dpIp=11.0.1.10/24, br-int=of:0000000000000001, dpIntf=eth0, init=INCOMPLETE
-    hostname=OCP-server52, hostMgmtIp=10.155.136.52/24, dpIp=11.0.2.10/24, br-int=of:0000000000000002, dpIntf=eth0, init=INCOMPLETE
-    Total 2 nodes
+     onos> cordvtn-nodes
+     hostname=OCP-server51, hostMgmtIp=10.155.136.51/24, dpIp=11.0.1.10/24, br-int=of:0000000000000001, dpIntf=eth2, init=COMPLETE
+     hostname=OCP-server52, hostMgmtIp=10.155.136.52/24, dpIp=11.0.2.10/24, br-int=of:0000000000000002, dpIntf=eth2, init=COMPLETE
+     Total 2 nodes
 
-The init status should be COMPLETE after we set the dataplane ip of the compute nodes.
+The init status of the two compute nodes should be COMPLETE after we set the dataplane ip of the compute nodes. 
+
+Also, if you log in OpenStack GUI, you should see the status of the two nova-compute nodes should be UP.
 
 
 ###### Optional
