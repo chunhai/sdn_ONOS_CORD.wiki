@@ -33,6 +33,7 @@ Attention: You need to re-plugin the cables of switches whenever reinstalling th
 To accelerate the process of ssh into all 4 switches and run ofdpa.sh and indigo.sh files, we can create two simple scripts and run them anywhere (e.g. on your personal laptop). Assuming you have allowed the ssh to the switches without key
 
 Just go to where you store the file, and run
+
     Chengs-MacBook-Pro:~ chengliu$ ./Documents/Huawei/Accton_Switch_Config/accton-fabric-scripts/accton-fabric1-ofdpa-all.sh
 
 What's inside the Script 1: accton-fabric1-ofdpa-all.sh
@@ -44,6 +45,7 @@ What's inside the Script 1: accton-fabric1-ofdpa-all.sh
     ssh root@10.155.136.14 "./ofdpa.sh" &
 
 After you replug the cables, in another terminal, run:
+
     Chengs-MacBook-Pro:~ chengliu$ ./Documents/Huawei/Accton_Switch_Config/accton-fabric-scripts/accton-fabric1-indigo-init-all.sh 10.155.136.588     <<<<<< do not forget attach the IP address of ONOS-sr controller
 
 What's inside the Script 2: accton-fabric1-indigo-init-all.sh
