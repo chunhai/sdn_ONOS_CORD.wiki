@@ -353,6 +353,26 @@ The init status of the two compute nodes should be COMPLETE after we set the dat
 
 Also, if you log in OpenStack GUI, you should see the status of the two nova-compute nodes should be UP.
 
+Notice: in order to ping from one OVS bridge to another server, do not forget to manually change the interface in the manual static routes in the compute nodes. (change the interface to be br-int, since eth2 has been replaced.)
+
+    login compute 1 (i.e. dataplane IP 11.0.1.10) 
+    sudo route add -net 11.0.2.0/24 gw 11.0.1.254 dev br-int   
+
+    login compute 2 (i.e. dataplane IP 11.0.2.10) 
+    sudo route add -net 11.0.1.0/24 gw 11.0.2.254 dev br-int
+
+Now you should be able to ping from one br-int to the other server going through ONOS-vtn and ONOS-sr fabric.
+
+    server51@OCP-server51:~$ ping -I br-int 11.0.2.10
+
+    PING 11.0.2.10 (11.0.2.10) from 11.0.1.10 br-int: 56(84) bytes of data.
+    64 bytes from 11.0.2.10: icmp_seq=1 ttl=61 time=0.924 ms
+    64 bytes from 11.0.2.10: icmp_seq=2 ttl=61 time=0.145 ms
+    64 bytes from 11.0.2.10: icmp_seq=3 ttl=61 time=0.136 ms
+
+##### Next Step:
+
+   Create VM in OpenStack Nova Node
 
 ### Debug
 
@@ -415,7 +435,7 @@ Also you can check the individual compute node's status by:
     port=1 state=enabled {portName=vxlan, portMac=b2:21:a5:f1:59:64}
     port=2 state=enabled {portName=eth2, portMac=7c:fe:90:bf:a1:30}
 
-This should complete the onos-vtn set up
+This should complete the onos-vtn set up, and you should be able to do the ping test from one OVS to another server, as shown in the section above.
 
 ###### Optional
 
