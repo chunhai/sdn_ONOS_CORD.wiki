@@ -164,10 +164,12 @@ Now you should have successfully installed ONOS-sr and configured the fabric
 
 and in the top right corner: "ONOS Summary" section, the number of flows should be 78. If it is less than this, you need to:
 
+    Note: before doing the following, make sure ones-sr is up and running (cell test, ok clean)
     (1) re-run the ./ofdpa.sh
     (2) re-plug all the cables
     (3) re-run the ./indigo.sh ONOS_sr_IP
     (4) refresh the ONOS-sr GUI
+
 
 ##2. Ping from one compute node to another through fabric
 Now we can verify if one compute node server can ping another compute node server (under a different leaf) going through the fabric. Log in one of the compute node server, then ping the other (force through interface ):
