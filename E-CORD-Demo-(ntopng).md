@@ -175,4 +175,151 @@ Clear mirror port settings:
     $ sudo ovs-vsctl clear bridge br-int mirrors
 
 
- 
+ # Update
+The above method is actually a trick, the traffic actually doesn't go through the VNF. Generally speaking, ovs copies a duplicated traffic by using mirror port. 
+
+Now Let's try a way that traffic does go through the VM.
+
+## ONOS Fabric
+
+The configuration file is the same as above.
+
+## ONOS VTN
+
+Push four rules manually 
+
+    {
+      "priority": 60000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "20"
+          }
+        ]
+      },
+      "selector": {
+        "criteria": [
+          {
+             "type": "IN_PORT",
+            "port": "24"
+          },
+          {
+            "type": "VLAN_VID",
+            "vlanId": "200"
+          }
+        ]
+      }
+    }
+
+
+    {
+      "priority": 60000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "19"
+          }
+        ]
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": "24"
+          },
+          {
+            "type": "VLAN_VID",
+            "vlanId": "100"
+          }
+        ]
+      }
+    }
+
+
+    {
+      "priority": 60000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "treatment": {
+        "instructions": [
+          {
+            "type":"L2MODIFICATION",
+            "subtype":"VLAN_ID",
+            "vlanId":200
+          },
+          {
+            "type": "OUTPUT",
+            "port": "24"
+          }
+        ]
+       },
+      "selector": {
+         "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": "20"
+          },
+          {
+            "type": "VLAN_VID",
+            "vlanId": "100"
+          }
+        ]
+      }
+    }
+
+    {
+      "priority": 60000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "treatment": {
+        "instructions": [
+          {
+            "type":"L2MODIFICATION",
+            "subtype":"VLAN_ID",
+            "vlanId":100
+          },
+          {
+            "type": "OUTPUT",
+            "port": "24"
+          }
+        ]
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": "19"
+          },
+          {
+            "type": "VLAN_VID",
+            "vlanId": "200"
+          }
+        ]
+      }
+    }
+
+## VM that installs ntopng
+
+First, you'd create a new bridge, e.g., br-test.
+
+    $ sudo brctl addbr br-test
+
+Notice that brctl is not installed in the default image, you should download the package manually (with Internet).
+
+Then, add two interfaces (in my case, eth1 and eth2 are two dataplane interfaces within the same subnet) of the VM to br-test
+
+    $ sudo brctl addif br-test eth1
+    $ sudo brctl addif br-test eth2
+    $ sudo ip link set br-test up
+
+It should work now!
