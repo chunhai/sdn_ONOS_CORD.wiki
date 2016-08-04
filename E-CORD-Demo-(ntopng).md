@@ -1,6 +1,7 @@
  Prerequisites : ONOS (fabric, VTN) are running successfully, ntopng is installed in the target VM .
 
-# Fabric ONOS
+#TRICK
+## Fabric ONOS
 
 Add VLAN in the configure file
 
@@ -91,10 +92,10 @@ Add VLAN in the configure file
       }
     }
 
-# VTN ONOS
+## VTN ONOS
 
 Push two flow rules to ONOS manually
-## The first one
+### The first one
     {
       "priority": 60000,
       "timeout": 0,
@@ -127,7 +128,7 @@ Push two flow rules to ONOS manually
       }
     }
 
-# The second one 
+### The second one 
     {
       "priority": 60000,
       "timeout": 0,
@@ -160,7 +161,7 @@ Push two flow rules to ONOS manually
       }
     }
 
-# Set mirror port on OVS
+## Set mirror port on OVS
 
 For example, set tap8eefoo45-b4 (the interface of VM) as the mirror port of eth1 (DataPlane Interface)
 
@@ -323,3 +324,10 @@ Then, add two interfaces (in my case, eth1 and eth2 are two dataplane interfaces
     $ sudo ip link set br-test up
 
 It should work now!
+
+
+## Notice
+
+1. The source IP and the destination IP should be in the same subnet, otherwise, it does not work.
+
+2. Also, the IP of VLAN interface should be set in a different subnet from the based interface. For example, if you use eth3 to create a interface with tag 100, then eth3.100 and eth3 should be set in different subnet.
