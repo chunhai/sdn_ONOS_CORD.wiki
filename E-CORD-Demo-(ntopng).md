@@ -175,7 +175,7 @@ Clear mirror port settings:
     $ sudo ovs-vsctl clear bridge br-int mirrors
 
 
- # Update
+# Update
 The above method is actually a trick, the traffic actually doesn't go through the VNF. Generally speaking, ovs copies a duplicated traffic by using mirror port. 
 
 Now Let's try a way that traffic does go through the VM.
