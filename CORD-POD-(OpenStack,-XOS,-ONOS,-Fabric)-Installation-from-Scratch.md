@@ -372,7 +372,7 @@ Now you should be able to ping from one br-int to the other server going through
 
 ##### Next Step:
 
-   Create VM in OpenStack Nova Node
+   Create VMs and Networks in OpenStack Nova Nodes
 
 ### Debug
 
@@ -439,7 +439,9 @@ This should complete the onos-vtn set up, and you should be able to do the ping 
 
 ###### Optional
 
-You can also create dependency service between two subnets so that the hosts in different subnet are able to ping each other.
+The purpose of this optional section is to allow two VMs inside of Nova compute nodes, which belong to different network (subnets) to be able to ping each other. But this assumes you already created VMs and networks within the compute nodes.
+
+We need to create dependency service between two subnets in order to do that.
  
     $ curl -X POST -u karaf:karaf http://127.0.0.1:8181/onos/cordvtn/service-dependency/network-A-ID/network-B-ID/b
 
