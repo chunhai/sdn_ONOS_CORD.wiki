@@ -32,7 +32,7 @@ Notice that the ip address below is the address of ONOS VM which runs the ONOS-v
     # Configuration options for ONOS ML2 Mechanism driver
     [onos]
     # (StrOpt) ONOS ReST interface URL. This is a mandatory field.
-    url_path = http://onos.instance.ip.addr:8181/onos/cordvtn
+    url_path = http://onos-vtn-VM-ip-addr:8181/onos/cordvtn
     # (StrOpt) Username for authentication. This is a mandatory field.
     username = karaf
     # (StrOpt) Password for authentication. This is a mandatory field.
