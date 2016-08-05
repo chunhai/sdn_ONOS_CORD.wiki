@@ -1,4 +1,4 @@
-The purpose of this page is to show how to create VMs and Tenant Networks within OpenStack.
+The purpose of this page is to show how to create and configure VMs and Tenant Networks within OpenStack.
 
 #1. Create Tenant Network
 
