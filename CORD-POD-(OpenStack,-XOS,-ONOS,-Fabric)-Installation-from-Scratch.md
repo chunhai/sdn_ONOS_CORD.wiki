@@ -1,4 +1,4 @@
-I am deploying multinodes CORD-POD (1 head node and 2 compute nodes) with real fabric, still struggling. May update anytime.
+I am deploying multinodes CORD-POD (1 head node and 2 compute nodes) with hardware fabric, still struggling. May update anytime.
 
 ![Structure](https://github.com/Chunhai/Documentations/blob/master/Images/VTN.jpg)
 
