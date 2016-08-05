@@ -44,14 +44,33 @@ The content of the userdata is as follows:
 
 Then click "launch". It may take a little while to spawn the instance.
 
-#4. Check VM Status
+#4. Config VM's Management IP Address
 
 You can log into the VM console by clicking the VM name in OpenStack GUI. The Username and Password of this Ubuntu VM is:
 
     Username: ubuntu
     Password: ubuntu
 
-The check VM's IP address (ifconfig), you should be able to see a data plane IP address (in the Net-A-Private range) assigned to the VM, as well as a management IP address assigned.
+To check VM's IP addresses (ifconfig), you should be able to see a data plane IP address (in the Net-A-Private range) assigned to the VM, BUT NOT a management IP address (this is a bug of ONOS/OpenStack interaction). Therefore we need to manually add the management IP address.
+
+Inside of the VM's console from OpenStack GUI:
+
+    ubuntu@vm-1:~$ sudo dhclient eth1  <<< whatever the management interface that does not have IP assigned yet
+
+Then ifconfig, you should be able to see the management IP address assigned. You may also see an error:
+
+    sudo: unable to resolve hostname vm-1
+
+To fix that, you need to modify the hosts file at:
+
+    ubuntu@vm-2:~$ sudo vim /etc/hosts
+
+Then add the following line below the first line of 127.0.0.1 localhost
+
+    127.0.0.1 vm-2
+
+After this, you should no longer see the error. Also with the management IP address set up, you can ssh into the VM using the management IP address.
+   
 
 #5. SSH into the VM from the Compute Node Host
 
@@ -72,14 +91,63 @@ To allow ssh into the VM without entering password:
     server51@OCP-server51:~$ chmod 600 Downloads/key-pair-1.pem   <<<< set the permission level of key-pair file back to default
     server51@OCP-server51:~$ ssh -i Downloads/key-pair-1.pem ubuntu@172.27.0.3
     
+#6. Test-1: Create another VM within the same subnet
 
+We can repeat the above steps and create another VM instance (vm-2) of the same subnet, and ping each other:
 
+    ubuntu@vm-1:~$ ping -I eth0 20.0.1.4    <<<< ping from vm-1 to vm-2, whose data plane IP address is 20.0.1.4 at interface of eth0
+    
+    PING 20.0.1.4 (20.0.1.4) from 20.0.1.3 eth0: 56(84) bytes of data.
+    64 bytes from 20.0.1.4: icmp_seq=1 ttl=64 time=44.3 ms
+    64 bytes from 20.0.1.4: icmp_seq=2 ttl=64 time=0.742 ms
+    64 bytes from 20.0.1.4: icmp_seq=3 ttl=64 time=0.644 ms
 
+### debug
 
+If you cannot ping from vm-1 to vm-2, try the following to debug:
+  
+1st first make sure that compute node 1 can ping compute node 2 
 
+    server51@OCP-server51:~$ ping -I br-int 11.0.2.10  <<< using interface br-int to ping 11.0.2.10, the IP of compute node 2
 
-# DEBUG
+if this cannot work, you may not have the correct route rule added in the routing table of compute node. You can check the routing table of compute node by:
 
+    server51@OCP-server51:~$ netstat -nr
+
+    Kernel IP routing table
+    Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
+    0.0.0.0         10.155.136.1    0.0.0.0         UG        0 0          0 eth1
+    10.155.136.0    0.0.0.0         255.255.255.0   U         0 0          0 eth1
+    11.0.1.0        0.0.0.0         255.255.255.0   U         0 0          0 br-int
+    11.0.2.0        11.0.1.254      255.255.255.0   UG        0 0          0 br-int
+    172.27.0.0      0.0.0.0         255.255.255.0   U         0 0          0 br-int
+    192.168.122.0   0.0.0.0         255.255.255.0   U         0 0          0 virbr0
+    
+Notice you should have a flow entry like 11.0.2.0 to get to the other compute node (i.e. 11.0.2.10). If you do not have it, manually add it by:
+
+    sudo route add -net 11.0.2.0/24 gw 11.0.1.254 dev br-int
+
+Do the same thing from compute node 2's terminal:
+    
+    sudo route add -net 11.0.1.0/24 gw 11.0.2.254 dev br-int
+
+After this, the two compute nodes should be able to ping each other. 
+
+If nova compute nodes can ping each other, but the VMs inside the compute nodes cannot ping each other, then it is the ONOS-vtn has some issue. First check:
+
+    onos> cordvtn-nodes
+
+to see the status of the two compute nodes. If the status is not incomplete, then push the configuration file usually can fix it. Another useful command to check each node's status is:
+
+    onos> cordvtn-node-check OCP-server51   <<< the name of OCP-server51 is the name of the compute node you see in the cordvtn-nodes command.
+
+Hopefully, after all these, the two VMs can ping each other.
+
+# Next Step: 
+
+So far the VM we just installed does not have Internet access, which we need to install some VNFs (e.g. ntopng) or some package. Next step we need to allow Internet access capabilities to the VM inside the compute nodes. Jump to this page for more information.
+
+# DEBUG related
 
 ## OpenStack related 
 If you encounter any error during OpenStack process, you can find logs in several places.
