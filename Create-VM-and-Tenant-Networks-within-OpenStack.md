@@ -42,6 +42,17 @@ The content of the userdata is as follows:
     chpasswd: { expire: False }
     ssh_pwauth: True
 
+Then click "launch". It may take a little while to spawn the instance.
+
+#4. Check VM Status
+
+You can log into the VM console by clicking the VM name in OpenStack GUI. The Username and Password of this Ubuntu VM is:
+
+    Username: ubuntu
+    Password: ubuntu
+
+The check VM's IP address (ifconfig), you should be able to see the data plane IP address (in the Net-A-Private range) assigned to the VM.
+
 
 
 
@@ -57,6 +68,12 @@ If you encounter any error during OpenStack process, you can find logs in severa
      vim /opt/stack/logs/q-svc.log
      vim /opt/stack/logs/n-cond.log
 
+
+If you encounter error for VM to interact with ONOS-vtn. You can also check logs on ONOS-vtn VM inside of the active ONOS-vtn running console:
+
+     onos> log:display
+
+If there are some errors. You can try to reinstall VTN apps only or to reinstall the whole ONOS-vtn
 
 
 
