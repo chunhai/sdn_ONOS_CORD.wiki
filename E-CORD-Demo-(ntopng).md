@@ -326,6 +326,8 @@ Then, add two interfaces (in my case, eth1 and eth2 are two dataplane interfaces
 
 It should work now!
 
+(? how br-test is connected with ovs? port 20, port 19?)
+
 
 ## Notice
 
