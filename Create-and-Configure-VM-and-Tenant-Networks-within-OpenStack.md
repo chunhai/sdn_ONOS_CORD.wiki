@@ -69,7 +69,7 @@ Then add the following line below the first line of 127.0.0.1 localhost
 
     127.0.0.1 vm-2
 
-After this, you should no longer see the error. Also with the management IP address set up, you can ssh into the VM using the management IP address.
+After this, you should no longer see the error and also it runs much faster when you execute any sudo commands. Also with the management IP address set up, you can ssh into the VM using the management IP address.
    
 
 #5. SSH into the VM from the Compute Node Host
@@ -142,6 +142,26 @@ to see the status of the two compute nodes. If the status is not incomplete, the
     onos> cordvtn-node-check OCP-server51   <<< the name of OCP-server51 is the name of the compute node you see in the cordvtn-nodes command.
 
 Hopefully, after all these, the two VMs can ping each other.
+
+#7. Test-2: Create a VM under different tenant network, and try to ping each other
+
+### a. 
+ 
+first create a new tenant network
+
+    ~$ neutron net-create net-B-private                
+    ~$ neutron subnet-create net-B-private 30.0.1.0/24 
+
+and then follow the above mentioned steps to create a new instance, set up management IP address, fix the localhost name issue.
+
+Then if you try to ping the previously instantiated VMs at different tenant network (i.e. 20.0.1.0/24), the packet won't get through as we expected.
+
+### b. create dependencies between the two tenant networks that allows the connection
+
+TO DO
+
+
+
 
 # Next Step: 
 
