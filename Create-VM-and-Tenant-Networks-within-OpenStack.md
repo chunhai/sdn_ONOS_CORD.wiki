@@ -51,7 +51,29 @@ You can log into the VM console by clicking the VM name in OpenStack GUI. The Us
     Username: ubuntu
     Password: ubuntu
 
-The check VM's IP address (ifconfig), you should be able to see the data plane IP address (in the Net-A-Private range) assigned to the VM.
+The check VM's IP address (ifconfig), you should be able to see a data plane IP address (in the Net-A-Private range) assigned to the VM, as well as a management IP address assigned.
+
+#5. SSH into the VM from the Compute Node Host
+
+Working within the VM console from OpenStack GUI is a pain in the ***, so we would like to ssh into the VM remotely. However, you can only ssh into the VM from the local compute node host.
+
+    server51@OCP-server51:~$ ssh ubuntu@172.27.0.3  <<<< the IP address is the VM's management IP address
+
+### Optional
+
+To allow ssh into the VM without entering password:
+
+1. You need to copy the key-pair-1.pem file which you created at OpenStack GUI (and saved at local laptop Downloads folder) to the nova compute node
+
+    Chengs-MacBook-Pro:~ chengliu$ scp ~/Downloads/key-pair-1.pem server51@10.155.136.51:~/Downloads/
+
+2. Use that key-pair-1.pem when ssh into the VM
+
+    server51@OCP-server51:~$ chmod 600 Downloads/key-pair-1.pem   <<<< set the permission level of key-pair file back to default
+    server51@OCP-server51:~$ ssh -i Downloads/key-pair-1.pem ubuntu@172.27.0.3
+    
+
+
 
 
 
