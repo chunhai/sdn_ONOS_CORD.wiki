@@ -237,7 +237,7 @@ If there is no br-int by default, create it manually:
 
 Set controller ip for the ovs bridge:
 
-    $ sudo ovs-vsctl set-controller br-int tcp: 10.155.131.126   <<<<< ONOS IP
+    $ sudo ovs-vsctl set-controller br-int tcp: 10.155.131.126   <<<<< ONOS-vtn VM IP
 If br-int is not up,
 
     $ sudo ip set link br-int up
@@ -335,12 +335,37 @@ BTW, at this point, the OpenStack GUI should be able to see the two compute node
 
 After editing, run
 
-    ~/Applications/config$ onos-netcfg 127.0.0.1 network-cfg.json
+    ~/Applications/config$ onos-netcfg 127.0.0.1 network-cfg.son
+
+Manually configure the OVS controller to be ONOS-vtn VM (if ONOS-vtn has not done it so automatically).
+
+First check which OVS controller the OVS is attached to:
+
+    server51@OCP-server51:~$ sudo ovs-vsctl show
+
+    33e91aed-27e7-4cd1-91c5-a073f48c8735
+    Bridge br-int
+        Controller "tcp:10.155.136.57:6653"   <<<<< should be your ONOS-vtn VM's IP address
+            is_connected: true
+        fail_mode: secure
+        Port "eth2"
+            Interface "eth2"
+        Port vxlan
+            Interface vxlan
+                type: vxlan
+                options: {key=flow, remote_ip=flow}
+        Port br-int
+            Interface br-int
+    ovs_version: "2.4.0"
+
+If the OVS controller is not correct, you need to follow the DEBUG section below to manually set the OVS controller:
+
+    server51@OCP-server51:~$ sudo ovs-vsctl set-controller br-int tcp:10.155.136.57:6653  <<< change the IP address to your ONOS-vtn VM IP address   
 
 
 ### Check ONOS-vtn Status
 
-Need to manually add dataplane interface and IP address to the compute nodes. But you should have done this when you set up the fabric and install the ONOS-sr. Please refer to this link to have ONOS-sr set up and running first . [LINK] (https://github.com/Chunhai/Documentations/wiki/Deployment-of-Segment-Routing-with-hardware-switches)
+You need to manually add dataplane interface and IP address to the compute nodes, when you set up the fabric and install the ONOS-sr. If you have not done so, please refer to this link to have ONOS-sr set up and running first . [LINK] (https://github.com/Chunhai/Documentations/wiki/Deployment-of-Segment-Routing-with-hardware-switches)
 
 Then run the following command in the actively running ONOS-vtn controller terminal to see the status:
 
