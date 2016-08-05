@@ -21,6 +21,28 @@ Under Compute/Instance/Launch Instance, you can create a new instance as follows
 ![](https://github.com/Chunhai/Documentations/blob/master/Images/OepnStack%20VM%20Instance%20Creation.png)
 
 
+Before launch, you need to config the following things:
+
+##a. Access and Security Tab
+
+Create a key-pair, which allow the nova-compute host server to log into the to-be-created VM
+
+##b. Networking Tab
+
+Drag the two Tenant networks (e.g. Net-A-Private, Management) into the Selected Networks
+
+##c. Post-Creation Tab
+
+Need to upload a customized script file (e.g. userdata.txt). Select Script Source as "File", then select the userdata.txt file. This script creates password that allows the local host server (the nova compute node) to log in this to-be-create VM.
+
+The content of the userdata is as follows:
+    
+    #cloud-config
+    password: ubuntu
+    chpasswd: { expire: False }
+    ssh_pwauth: True
+
+
 
 
 # DEBUG
