@@ -145,7 +145,7 @@ Hopefully, after all these, the two VMs can ping each other.
 
 #7. Test-2: Create a VM under different tenant network, and try to ping each other
 
-### a. 
+### a. repeat above steps to create a new VM under different tenant network
  
 first create a new tenant network
 
@@ -156,7 +156,7 @@ and then follow the above mentioned steps to create a new instance, set up manag
 
 Then if you try to ping the previously instantiated VMs at different tenant network (i.e. 20.0.1.0/24), the packet won't get through as we expected.
 
-### b. create dependencies between the two tenant networks that allows the connection
+### b. create dependencies between the two tenant networks that allows the connection in between
 
 TO DO
 
