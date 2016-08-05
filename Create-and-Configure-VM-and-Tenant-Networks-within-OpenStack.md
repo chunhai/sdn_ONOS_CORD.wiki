@@ -147,6 +147,9 @@ Hopefully, after all these, the two VMs can ping each other.
 
 So far the VM we just installed does not have Internet access, which we need to install some VNFs (e.g. ntopng) or some package. Next step we need to allow Internet access capabilities to the VM inside the compute nodes. Jump to this page for more information.
 
+https://github.com/Chunhai/Documentations/wiki/How-to-configure-the-VM-so-that-it-can-access-Internet
+
+
 # DEBUG related
 
 ## OpenStack related 
