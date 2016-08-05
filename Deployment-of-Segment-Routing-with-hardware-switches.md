@@ -227,7 +227,7 @@ pull onos and install onos again:
     onos-sr@onos-sr-VirtualBox:~$ cd onos
     onos-sr@onos-sr-VirtualBox:~/onos$ git pull
 
-(Note: this pulls the latest ONOS master version. If this does not work, you can try to pull an earlier version by running inside of onos folder: git checkout 264d957a0c770049b630f149870661008042b61a, the long string is the earlier version number, which you can find by: git log
+(Note: this pulls the latest ONOS master version. If this does not work, you can try to pull an earlier version by running inside of onos folder: git checkout 264d957a0c770049b630f149870661008042b61a, the long string is the earlier version number, which you can find by: git log)
 
 Then compile the newly pulled onos again:
     
