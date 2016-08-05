@@ -155,7 +155,12 @@ Then, run ONOS:
   
     $ ok clean
 
-Push the configure file again if necessary (note: the ip address is the address of the machine which runs the ONOS for segment routing, if it is local (meaning you already log in the onos-sr VM), then use 127.0.0.1)
+
+ONOS should be running, to check if the config file has been loaded successfully, inside of ONOS-sr running terminal:
+
+    onos> netcfg
+
+You should see the configuration file. Otherwise, you need to push the configure file again. Open a new terminal log into the onos-sr VM, then run the command below. (note: the ip address is the address of the machine which runs the ONOS for segment routing, if it is local (meaning you already log in the onos-sr VM), then use 127.0.0.1)
     
     $ onos-netcfg 127.0.0.1 Applications/config/netcfg-cfg.json
 
