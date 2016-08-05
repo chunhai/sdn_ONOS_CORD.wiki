@@ -3,7 +3,7 @@
 #TRICK
 ## Fabric ONOS
 
-Add VLAN in the configure file
+Add VLAN in the configure file (? what's the purpose of VLAN cross-connect?)
 
     {
       "apps" : {
@@ -94,7 +94,8 @@ Add VLAN in the configure file
 
 ## VTN ONOS
 
-Push two flow rules to ONOS manually
+Push two flow rules to ONOS manually. The purpose is to let ovs change the VLAN tag of incoming packets and send it back to the port where the packet came in, for VLAN tag 100 and 200 in both directions. 
+
 ### The first one
     {
       "priority": 60000,
