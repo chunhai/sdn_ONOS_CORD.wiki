@@ -58,22 +58,30 @@ The check VM's IP address (ifconfig), you should be able to see the data plane I
 
 # DEBUG
 
+
+## OpenStack related 
 If you encounter any error during OpenStack process, you can find logs in several places.
-##(a). If it is related to Nova compute node, you can find useful logs on compute node at
+####(a). If it is related to Nova compute node, you can find useful logs on compute node at
 
      vim /opt/stack/logs/n-cpu.log
 
-##(b). If it is related to the whole system, you can find useful logs on OpenStack head/controller node at
+####(b). If it is related to the whole system, you can find useful logs on OpenStack head/controller node at
 
      vim /opt/stack/logs/q-svc.log
      vim /opt/stack/logs/n-cond.log
 
-
+## ONOS related
 If you encounter error for VM to interact with ONOS-vtn. You can also check logs on ONOS-vtn VM inside of the active ONOS-vtn running console:
 
      onos> log:display
 
 If there are some errors. You can try to reinstall VTN apps only or to reinstall the whole ONOS-vtn
+
+     cd onos or vtn <<< depending on you want to reinstall VTN only or whole ONOS-vtn
+     git branch     <<< check the current branch
+     git pull       <<< pull the latest vtn or onos
+     mcis           <<< reinstall vtn or onos
+     
 
 
 
