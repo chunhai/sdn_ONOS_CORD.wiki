@@ -158,7 +158,19 @@ Then if you try to ping the previously instantiated VMs at different tenant netw
 
 ### b. create dependencies between the two tenant networks that allows the connection in between
 
-TO DO
+TO DO:
+
+###### TO CHECK
+
+The purpose of this optional section is to allow two VMs inside of Nova compute nodes, which belong to different network (subnets) to be able to ping each other. But this assumes you already created VMs and networks within the compute nodes.
+
+We need to create dependency service between two subnets in order to do that.
+ 
+    $ curl -X POST -u karaf:karaf http://127.0.0.1:8181/onos/cordvtn/service-dependency/network-A-ID/network-B-ID/b
+
+network-A-ID and network-B-ID can be found in OpenStack by running:
+
+    $ nova net-list
 
 
 
