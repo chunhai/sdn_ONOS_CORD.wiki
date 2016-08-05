@@ -209,3 +209,36 @@ If the ping does not work, check the route table of the server: netstat -nr. Mak
     11.0.2.0        11.0.1.254      255.255.255.0   UG        0 0          0 eth2
     192.168.122.0   0.0.0.0         255.255.255.0   U         0 0          0 virbr0
      
+
+# DEBUG
+
+##1. Fabric switches won't show up on ONOS-sr GUI.
+Sometimes you may notice running indigo.sh file does not end up with correct output, also ONOS GUI cannot see the fabric.
+
+In this case, you may need to close the ofdpa.sh and indigo.sh terminals, exit ONOS-sr (ctrl+D at ONOS-sr active terminal), and restart onos-sr again.
+
+    cell test
+    ok clean
+
+Then repeat the steps to push configuration file, and rerun ofdpa.sh and indigo.sh. If it still does not work, you may need to reinstall ons:
+
+pull onos and install onos again:
+
+    onos-sr@onos-sr-VirtualBox:~$ cd onos
+    onos-sr@onos-sr-VirtualBox:~/onos$ git pull
+
+Then compile onos again:
+    
+    onos-sr@onos-sr-VirtualBox:~/onos$ mcis
+
+After onos is build again, start onos
+
+    cell test  <<<< assuming you still have the correct test file under onos/tools/test/cell/
+    ok clean
+
+Wait a little bit for onos to fully load. Then push the configuration file into onos-sr in a separate terminal
+
+    onos-sr@onos-sr-VirtualBox:~/Applications/config$ onos-netcfg 127.0.0.1 netcfg-cfg.json
+
+(Note: if configuration file cannot be loaded successfully, may need to exit onos and restart again (ok clean))
+    
