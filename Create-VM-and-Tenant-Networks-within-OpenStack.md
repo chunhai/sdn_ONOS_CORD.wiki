@@ -16,7 +16,11 @@ repeat the above steps, but change the network type to management
 
 #3. Create VM Instance in OpenStack GUI
 
-Under Compute/Instance/Launch Instance, you can create a new instance
+Under Compute/Instance/Launch Instance, you can create a new instance as follows:
+
+![](https://github.com/Chunhai/Documentations/blob/master/Images/OepnStack%20VM%20Instance%20Creation.png)
+
+
 
 
 # DEBUG
