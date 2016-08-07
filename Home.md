@@ -4,15 +4,19 @@
 
 [Build an example Application of ONOS](https://github.com/Chunhai/Documentations/wiki/Build-and-debug-a-new-project-of-ONOS)
 
-[Segment Routing Implementation](https://github.com/Chunhai/Documentations/wiki/Deployment-of-Segment-Routing-with-hard-switches)
+[Segment Routing Implementation](https://github.com/Chunhai/Documentations/wiki/Deployment-of-Segment-Routing-with-hardware-switches)
 
 #CORD
 
-[CORD Deployment](https://github.com/Chunhai/Documentations/wiki/CORD-VTN-Fabric-vSG-Installation-from-Scratch)
+[CORD Deployment](https://github.com/Chunhai/Documentations/wiki/CORD-POD-(OpenStack,-XOS,-ONOS,-Fabric)-Installation-from-Scratch)
 
 [Internet Access for VMs](https://github.com/Chunhai/Documentations/wiki/How-to-configure-the-VM-so-that-it-can-access-Internet)
 
 [E-CORD demo](https://github.com/Chunhai/Documentations/wiki/E-CORD-Demo-(ntopng))
+
+#OpenStack
+
+[VM and Tenant Network Creation] (https://github.com/Chunhai/Documentations/wiki/Create-and-Configure-VM-and-Tenant-Networks-within-OpenStack)
 
 #VNF
 
