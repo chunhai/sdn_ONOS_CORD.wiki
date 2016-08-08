@@ -148,7 +148,12 @@ Delete the rules by line numbers, eg, FORWARD 6 and 7
 
 ## Re-run ONOS-VTN
 
-You need to re-start ONOS-vtn by ok clean, install 2 .oar files, activate, push configuration file. 
+You need to re-start ONOS-vtn by ok clean, install 2 .oar files, activate, push configuration file. Then check the status make sure both compute nodes' status are up:
+
+    onos> cordvtn-nodes
+    hostname=OCP-server51, hostMgmtIp=10.155.136.51/24, dpIp=11.0.1.10/24, br-int=of:0000000000000001, dpIntf=eth2, init=COMPLETE
+    hostname=OCP-server52, hostMgmtIp=10.155.136.52/24, dpIp=11.0.2.10/24, br-int=of:0000000000000002, dpIntf=eth2, init=COMPLETE
+    Total 2 nodes
 
 Reference:
 
