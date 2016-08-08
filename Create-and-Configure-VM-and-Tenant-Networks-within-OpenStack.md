@@ -172,15 +172,19 @@ TO DO:
 
 The purpose of this optional section is to allow two VMs inside of Nova compute nodes, which belong to different network (subnets) to be able to ping each other. But this assumes you already created VMs and networks within the compute nodes.
 
-We need to create dependency service between two subnets in order to do that.
+We need to create dependency service between two subnets in order to do that. login the onos-vtn VM, run
  
     $ curl -X POST -u karaf:karaf http://127.0.0.1:8181/onos/cordvtn/service-dependency/network-A-ID/network-B-ID/b
 
-network-A-ID and network-B-ID can be found in OpenStack by running:
+replace network-A-ID and network-B-ID with the actual ID number,  which can be found in the OpenStack head/controller node by running:
 
     $ nova net-list
 
+You can verify if the dependency is created or not by checking ONOS log at onos-vtn active running terminal:
 
+    onos> log:display
+
+Now you should be able to ping between the two tenant networks.
 
 
 # Next Step: 
