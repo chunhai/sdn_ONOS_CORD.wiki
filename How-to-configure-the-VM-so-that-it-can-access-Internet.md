@@ -114,9 +114,9 @@ Add the original dataplane interface (i.e. eth1) back to ovs bridge (br-int)
 
     $ sudo ovs-vsctl add-port br-int eth1   <<<< change eth1 to your original DP interface of the compute node server
 
-In addition, change "dataPlaneIntf" in network-cfg.json from veth0 back to your original dataplane interface (i.e. eth1).
+In addition, change "dataPlaneIntf" in network-cfg.json (inside of the onos-vtn VM) from veth0 back to your original dataplane interface (i.e. eth1).
 
-Delete the iptables rules created above.
+## Delete the iptables rules created above.
 List the rules:
 
     $ sudo iptables -L --line-numbers
