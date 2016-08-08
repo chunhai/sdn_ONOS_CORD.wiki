@@ -19,10 +19,15 @@ exit ONOS-vtn, then set veth0 as the "dataPlaneIntf" for the corresponding node 
                    "bridgeId" : "of:0000000000000001"
                 },
 
+Since the original dataplane interface (eth1 in this example) is still shown on the ifconfig, and its ip address is replaced by br-int. We need to delete the original dataplane interface (i.e. eth1):
+
+    $ sudo ovs-vsctl del-port br-int eth1    <<<< change to your original dataplane interface name
+
 Now, add veth1 and the actual physical interface for the dataplane (eth1 in this example), to the fabric bridge. 
 
+    <<< before doing this, make sure to log out VTN ONOS
     $ sudo brctl addif fabric veth1
-    $ sudo brctl addif fabric eth1         <<< before doing this, log out VTN ONOS
+    $ sudo brctl addif fabric eth1         <<<< change to your original dataplane interface name
     $ sudo brctl show
       bridge name    bridge id       STP enabled interfaces
        fabric      8000.000000000001   no         eth1
