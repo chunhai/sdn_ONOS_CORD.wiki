@@ -50,8 +50,8 @@ Now, add routes of your virtual network IP ranges and NAT rules.
       45.55.0.0       0.0.0.0         255.255.224.0   U         0 0          0 eth0
       12.0.0.0        0.0.0.0         255.255.0.0     U         0 0          0 fabric
   
-    $ sudo iptables -A FORWARD -d 12.0.0.0/16 -j ACCEPT      <<<< allow forward such packets for both source and destination in the filter table of iptable, also set natting rules for such packets to Internet through management interface of host server
-    $ sudo iptables -A FORWARD -s 12.0.0.0/16 -j ACCEPT     
+    $ sudo iptables -A FORWARD -d 12.0.0.0/24 -j ACCEPT      <<<< change to your tenant network IP range. These three commands allow forwarding such packets for both source and destination in the filter table of iptable, also setting NAT rules for such packets to Internet through management interface of host server
+    $ sudo iptables -A FORWARD -s 12.0.0.0/24 -j ACCEPT      <<<< change to your tenant network IP range.
     $ sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE    <<<< change eth0 to your management IP interface of the host compute node server which you used to access Internet
 
 You should enable ip_forward, of course, as below. 
