@@ -1,6 +1,6 @@
 ![Internet](https://github.com/Chunhai/Documentations/blob/master/Images/InternetAccess.png)
 
-First, on the nova compute node, where the guest VM resides who wants to get Internet access, you'd create a bridge named "fabric" (it doesn't have to be fabric). 
+First, on the nova compute node, where the guest VM resides who wants to get Internet access, you need to create a bridge named "fabric" (it doesn't have to be fabric). 
 
     $ sudo brctl addbr fabric
 
