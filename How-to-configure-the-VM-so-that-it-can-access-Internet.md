@@ -74,10 +74,20 @@ You should now be able to ping internet from guest VM
     64 bytes from 8.8.8.8: icmp_seq=1 ttl=57 time=3.04 ms
     64 bytes from 8.8.8.8: icmp_seq=2 ttl=57 time=2.71 ms
 
+# Install VNFs
+
+Great! Now you have internet access, you can install VNFs that you need from Internet. Please follow https://github.com/Chunhai/Documentations/wiki/Create-a-ntopng-Traffic-Analyzer-VNF for ntopng installation.
+
+Also while you still have Internet access for this guest VM, you may want to install the following two things inside of the guest VM:
+
+    ubuntu@vm-1:~$ sudo apt-get install bridge-utils    <<<< for setting up bridge inside of the VM for later traffic hairpining through VM purpose
+
+    ubuntu@vm-1:~$ sudo apt-get install ebtables      <<<<< for firewall VNF purpose
+
 
 Potential problems:
 
-1. It seems that this function has some conflicts with VTN. The hosts in different compute nodes cannot ping each other any more.
+1. It seems that this function has some conflicts with VTN. The hosts in different compute nodes cannot ping each other any more. Therefore, after you install the things you need from Internet, you need to tear down the fabric bridge which we just established, in order to get back to the original state.
 
 2. Only hosts in the same subnet and in the same server(compute node) can ping the Internet. In this case, only hosts with IP addresses range of 12.0.0.0/24 can ping the Internet successfully.
 
@@ -133,7 +143,6 @@ Delete the rules by line numbers, eg, FORWARD 6 and 7
 
     $ sudo iptables -D FORWARD 7
     $ sudo iptables -D FORWARD 6
-
 
 
 Reference:
