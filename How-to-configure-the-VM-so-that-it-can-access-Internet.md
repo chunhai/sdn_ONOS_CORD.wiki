@@ -82,7 +82,7 @@ Also while you still have Internet access for this guest VM, you may want to ins
 
     ubuntu@vm-1:~$ sudo apt-get install bridge-utils    <<<< for setting up bridge inside of the VM for later traffic hairpining through VM purpose
 
-    ubuntu@vm-1:~$ sudo apt-get install ebtables      <<<<< for firewall VNF purpose
+    ubuntu@vm-1:~$ sudo apt-get install ebtables      <<<<< for future firewall VNF purpose
 
 
 Potential problems:
