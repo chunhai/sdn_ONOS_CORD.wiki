@@ -104,7 +104,7 @@ Shut down the peer ports and delete them
 
     $ sudo ip link set veth0 down
     $ sudo ip link set veth1 down
-    $ sudo ip link del veth0
+    $ sudo ip link del veth0      <<<< veth1 will be deleted automatically since it is paired with veth0
 
 Delete veth0 from the ovs bridge (br-int)
 
