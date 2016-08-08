@@ -19,7 +19,7 @@ start ntopng
 
 now go to any web browser and type 
 
-    http://<Ubuntu VM's IP address>:3000/
+    http://<Ubuntu Guest VM's IP address>:3000/
     username: admin
     password: admin
 
