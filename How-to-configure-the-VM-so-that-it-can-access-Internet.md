@@ -11,13 +11,13 @@ Create a veth pair: veth0 and veth1
 exit ONOS-vtn, then set veth0 as the "dataPlaneIntf" for the corresponding node in onon-vtn network-cfg.json (Applications/config/network-cfg.json)
 
     "nodes" : [
-                        {
-                            "hostname" : "OCP-server51",
-                            "hostManagementIp" : "10.155.136.51/24",
-                            "dataPlaneIp" : "11.0.1.10/24",
-                            "dataPlaneIntf" : "veth0",
-                            "bridgeId" : "of:0000000000000001"
-                         },
+                {
+                   "hostname" : "OCP-server51",
+                   "hostManagementIp" : "10.155.136.51/24",
+                   "dataPlaneIp" : "11.0.1.10/24",
+                   "dataPlaneIntf" : "veth0",        <<<<<<< here
+                   "bridgeId" : "of:0000000000000001"
+                },
 
 Now, add veth1 and the actual physical interface, eth1 here in example, to the fabric bridge. 
 
