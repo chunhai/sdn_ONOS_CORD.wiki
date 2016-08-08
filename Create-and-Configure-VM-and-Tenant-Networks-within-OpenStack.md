@@ -16,6 +16,14 @@ repeat the above steps, but change the network type to management
 
 #3. Create VM Instance in OpenStack GUI
 
+First log into OpenStack GUI:
+
+    http://10.155.136.53/dashboard/   <<<< the IP address of your head/controller node
+
+    username: admin
+    password: nova
+
+
 Under Compute/Instance/Launch Instance, you can create a new instance as follows:
 
 ![](https://github.com/Chunhai/Documentations/blob/master/Images/OepnStack%20VM%20Instance%20Creation.png)
