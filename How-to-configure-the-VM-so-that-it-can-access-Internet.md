@@ -92,11 +92,13 @@ Potential problems:
 2. Only hosts in the same subnet and in the same server(compute node) can ping the Internet. In this case, only hosts with IP addresses range of 12.0.0.0/24 can ping the Internet successfully.
 
 # Undo the above actions
-## Delete the bridges and ports
-Delete the "fabric" bridge.
 
-    $ sudo ip link set fabric down
-    $ sudo brctl delbr fabric
+## Delete the bridges and ports
+
+From the compute node server terminal, where "fabric" bridge was added, now delete the "fabric" bridge.
+
+    server51@OCP-server51:~$ sudo ip link set fabric down
+    ~$ sudo brctl delbr fabric
 
 Shut down the peer ports and delete them
 
