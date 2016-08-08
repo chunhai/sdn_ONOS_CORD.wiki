@@ -67,7 +67,13 @@ Configuration is done. Make sure all interfaces are activated.
 
 Bring up ONOS-vtn (ok clean, then install two .oar, activate, push configuration file). 
 
-You should be able to ping to the other compute nodes with "hostManagementIp". 
+You should now be able to ping internet from guest VM
+
+    ubuntu@vm-1:~$ ping 8.8.8.8
+    PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+    64 bytes from 8.8.8.8: icmp_seq=1 ttl=57 time=3.04 ms
+    64 bytes from 8.8.8.8: icmp_seq=2 ttl=57 time=2.71 ms
+
 
 Potential problems:
 
