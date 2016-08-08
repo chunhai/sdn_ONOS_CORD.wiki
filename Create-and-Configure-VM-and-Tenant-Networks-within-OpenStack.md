@@ -46,7 +46,7 @@ Need to upload a customized script file (e.g. userdata.txt). Select Script Sourc
 The content of the userdata is as follows:
     
     #cloud-config
-    password: ubuntu
+    password: ubuntu           <<<< this will be your password to log into the guest VM
     chpasswd: { expire: False }
     ssh_pwauth: True
 
