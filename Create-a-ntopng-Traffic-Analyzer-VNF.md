@@ -23,6 +23,10 @@ now go to any web browser and type
     username: admin
     password: admin
 
+## Notice: Guest VM inside of Compute Node Case
+
+Since guest VM (Ubuntu server version) does not have user interface
+
 Then you can see the GUI of ntopng
 
 #### Notice
