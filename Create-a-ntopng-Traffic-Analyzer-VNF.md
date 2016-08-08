@@ -23,9 +23,21 @@ now go to any web browser and type
     username: admin
     password: admin
 
-## Notice: Guest VM inside of Compute Node Case
+## Notice: In the case of Guest VM (ntopng) running inside of a host Compute Node
 
-Since guest VM (Ubuntu server version) does not have user interface
+Since the guest VM's ip address is only visible to the host compute node, so we can only open the ntopng's GUI from the host compute node. To do that, we first ssh -X into the host compute node from your personal laptop. Before doing this, make sure you have installed XQuartz (An X server app) on your personal laptop, which allows opening up a GUI from ssh session.
+
+    Chengs-MacBook-Pro:~ chengliu$ ssh -X server51@10.155.136.51  <<<< notice the -X option
+
+Then open up a firefox web browser on that compute node: (firefox comes with Ubuntu OS, so you do not need to install)
+
+    server51@OCP-server51:~$ firefox &
+
+From the firefox web browser, open up the ntopng GUI:
+
+    http://<Ubuntu Guest VM's Management IP address>:3000/
+    username: admin
+    password: admin
 
 Then you can see the GUI of ntopng
 
