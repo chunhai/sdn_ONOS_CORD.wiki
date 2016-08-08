@@ -1,8 +1,9 @@
 ![Internet](https://github.com/Chunhai/Documentations/blob/master/Images/InternetAccess.png)
 
-First, you'd create a bridge named "fabric" (it doesn't have to be fabric). 
+First, on the nova compute node, where the guest VM resides who wants to get Internet access, you'd create a bridge named "fabric" (it doesn't have to be fabric). 
 
     $ sudo brctl addbr fabric
+
 Create a veth pair and set veth0 as a "dataPlaneIntf" in network-cfg.json 
 
     $ sudo ip link add veth0 type veth peer name veth1
