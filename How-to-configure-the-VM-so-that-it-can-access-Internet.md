@@ -19,7 +19,7 @@ exit ONOS-vtn, then set veth0 as the "dataPlaneIntf" for the corresponding node 
                    "bridgeId" : "of:0000000000000001"
                 },
 
-Now, add veth1 and the actual physical interface, eth1 here in example, to the fabric bridge. 
+Now, add veth1 and the actual physical interface for the dataplane (eth1 in this example), to the fabric bridge. 
 
     $ sudo brctl addif fabric veth1
     $ sudo brctl addif fabric eth1         <<< before doing this, log out VTN ONOS
