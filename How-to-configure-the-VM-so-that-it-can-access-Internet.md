@@ -110,13 +110,13 @@ Delete veth0 from the ovs bridge (br-int)
 
     $ sudo ovs-vsctl del-port br-int veth0
 
-Add eth1 back to ovs bridge (br-int)
+Add the original dataplane interface (i.e. eth1) back to ovs bridge (br-int)
 
-    $ sudo ovs-vsctl add-port br-int eth1
+    $ sudo ovs-vsctl add-port br-int eth1   <<<< change eth1 to your original DP interface of the compute node server
 
-In addition, change "dataPlaneIntf" in network-cfg.json from veth0 back to eth1.
+In addition, change "dataPlaneIntf" in network-cfg.json from veth0 back to your original dataplane interface (i.e. eth1).
 
-##Optional: delete the iptables rules created above.
+Delete the iptables rules created above.
 List the rules:
 
     $ sudo iptables -L --line-numbers
