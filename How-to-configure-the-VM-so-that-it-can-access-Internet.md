@@ -58,12 +58,16 @@ You should enable ip_forward, of course, as below.
 
     $ sudo sysctl net.ipv4.ip_forward=1
 
-It's ready. Make sure all interfaces are activated and able to ping to the other compute nodes with "hostManagementIp". 
+Configuration is done. Make sure all interfaces are activated. 
 
     $ sudo ip link set br-int up
     $ sudo ip link set veth0 up
     $ sudo ip link set veth1 up
     $ sudo ip link set fabric up
+
+Bring up ONOS-vtn (ok clean, then install two .oar, activate, push configuration file). 
+
+You should be able to ping to the other compute nodes with "hostManagementIp". 
 
 Potential problems:
 
