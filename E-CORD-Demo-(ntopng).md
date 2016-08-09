@@ -263,7 +263,7 @@ Modify the onos-sr configuration file to add VLAN Cross-Connect (xconnect) rules
                 }
             }
         },
-        "apps" : {                                   <<<< add this "apps" section, change to your switch and port setup
+        "apps" : {                        <<<< add this "apps" section, change to your switch and port setup
             "org.onosproject.segmentrouting" : {
                 "xconnect": {
                     "of:0000000000000018": [
