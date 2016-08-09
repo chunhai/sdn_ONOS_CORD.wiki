@@ -4,20 +4,20 @@
 
 ## Fabric ONOS
 
-Add VLAN in the configure file (? what's the purpose of VLAN cross-connect?)
+Add VLAN cross-connect in the configure file 
 
     {
       "apps" : {
         "org.onosproject.segmentrouting" : {
           "xconnect" : {
-            "of:0000000000000018" : [ {
+            "of:0000000000000018" : [ {    <<<< change to your ToR switch ID
               "vlan" : 100,
-              "ports" : [ 33, 34 ],
+              "ports" : [ 33, 34 ],        <<<< change to your x-connect ports for vlan 100
               "name" : "xtest"
             }, 
             {
               "vlan" : 200,
-              "ports" : [ 33, 35 ]
+              "ports" : [ 33, 35 ]         <<<< change to your x-connect ports for vlan 200
             } ]
           }
         }
