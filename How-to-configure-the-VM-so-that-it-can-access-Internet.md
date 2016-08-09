@@ -155,6 +155,14 @@ You need to re-start ONOS-vtn by ok clean, install 2 .oar files, activate, push 
     hostname=OCP-server52, hostMgmtIp=10.155.136.52/24, dpIp=11.0.2.10/24, br-int=of:0000000000000002, dpIntf=eth2, init=COMPLETE
     Total 2 nodes
 
+You should also be able to ping from one guest VM on one compute node to another guest VM on the other compute node now.
+
+    ubuntu@vm-1:~$ ping -I eth0 20.0.1.4
+    PING 20.0.1.4 (20.0.1.4) from 20.0.1.3 eth0: 56(84) bytes of data.
+    64 bytes from 20.0.1.4: icmp_seq=1 ttl=64 time=1.76 ms
+    64 bytes from 20.0.1.4: icmp_seq=2 ttl=64 time=0.715 ms
+    64 bytes from 20.0.1.4: icmp_seq=3 ttl=64 time=0.527 ms
+
 Reference:
 
 https://wiki.onosproject.org/display/ONOS/CORD+VTN
