@@ -322,11 +322,11 @@ Check current network list and the corresponding network ID
     | 3ecfcf0d-e6c8-4602-8180-e2f5983fe764 | net-B-private | None |
     +--------------------------------------+---------------+------+
     
-Create a new port in the tenant network where your VM (ntopng VNF) resides, i.e. net-A-private.
+Create a new port in the tenant network where your VM (ntopng VNF) resides. In this case, it's net-A-private's network ID: 3e5e4e7e-bcb3-498f-804c-4149fe9f8d62.
 
     server53@OCP-server53:~$ neutron port-create 3e5e4e7e-bcb3-498f-804c-4149fe9f8d62   <<<< change the network ID to whatever in your case
 
-Find out the port ID of the port you just created
+Find out the port ID of the port you just created. In this case, it is IP address 20.0.1.5's corresponding port ID: 13fb5f85-19f8-4c39-8233-1b34f454cfc0
 
     server53@OCP-server53:~$ neutron port-list
 
@@ -344,7 +344,34 @@ Find out the port ID of the port you just created
     | b619a77c-5a44-4482-865c-101a5b44a704 |      | fa:16:3e:56:63:ea | {"subnet_id": "cdc71d37-8faf-44a6-95ea-dbccb4040333", "ip_address": "172.27.0.2"} |
     +--------------------------------------+------+-------------------+-----------------------------------------------------------------------------------+
 
-    
+List all your nova VMs and their VM ID. In this case, it is VM-1 where ntopng VNF resides, and its VM ID is 8474e660-a99a-44fe-86d7-22900d311134
+
+    server53@OCP-server53:~$ nova list
+
+    +--------------------------------------+------+--------+------------+-------------+-----------------------------------------------+
+    | ID                                   | Name | Status | Task State | Power State | Networks                                      |
+    +--------------------------------------+------+--------+------------+-------------+-----------------------------------------------+
+     | 8474e660-a99a-44fe-86d7-22900d311134 | VM-1 | ACTIVE | -          | Running     | net-A-private=20.0.1.3; management=172.27.0.3 |
+     | 6dabdf7e-b50b-4d32-8692-9b1002514dd2 | VM-2 | ACTIVE | -          | Running     | net-A-private=20.0.1.4; management=172.27.0.4 |
+     | 6235a3d6-8bca-4fba-abe2-08de81992541 | VM-3 | ACTIVE | -          | Running     | management=172.27.0.5; net-B-private=30.0.1.2 |
+     +--------------------------------------+------+--------+------------+-------------+-----------------------------------------------+
+
+Finally attach the new port we just created to this guest VM where VNF resides. The format of the interface-attach command below is:  nova interface-attach --port-id port_ID VM_ID
+
+    server53@OCP-server53:~$ nova interface-attach --port-id 13fb5f85-19f8-4c39-8233-1b34f454cfc0 8474e660-a99a-44fe-86d7-22900d311134   
+
+If you check all the nova VMs again, you should see a new port is attached to the VM-1 (i.e. 20.0.1.5)
+
+    server53@OCP-server53:~$ nova list
+    +--------------------------------------+------+--------+------------+-------------+---------------------------------------------------------+
+    | ID                                   | Name | Status | Task State | Power State | Networks                                                |
+    +--------------------------------------+------+--------+------------+-------------+---------------------------------------------------------+
+    | 8474e660-a99a-44fe-86d7-22900d311134 | VM-1 | ACTIVE | -          | Running     | net-A-private=20.0.1.3, 20.0.1.5; management=172.27.0.3 |
+    | 6dabdf7e-b50b-4d32-8692-9b1002514dd2 | VM-2 | ACTIVE | -          | Running     | net-A-private=20.0.1.4; management=172.27.0.4           |
+    | 6235a3d6-8bca-4fba-abe2-08de81992541 | VM-3 | ACTIVE | -          | Running     | management=172.27.0.5; net-B-private=30.0.1.2           |
+    +--------------------------------------+------+--------+------------+-------------+---------------------------------------------------------+
+
+
 
 First, you'd create a new bridge, e.g., br-test.
 
