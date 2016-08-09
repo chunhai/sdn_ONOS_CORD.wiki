@@ -303,7 +303,7 @@ Modify the onos-sr configuration file to add VLAN Cross-Connect (xconnect) rules
     }
 
 
-## Create a new port and a new bridge inside of the VM which installs ntopng VNF
+## Create a new port and a new bridge for the VM which installs ntopng VNF
 
 #### Create a new port for the guest VM from OpenStack head/controller node
 
@@ -360,7 +360,7 @@ Finally attach the new port we just created to this guest VM where VNF resides. 
 
     server53@OCP-server53:~$ nova interface-attach --port-id 13fb5f85-19f8-4c39-8233-1b34f454cfc0 8474e660-a99a-44fe-86d7-22900d311134   
 
-If you check all the nova VMs again, you should see a new port is attached to the VM-1 (i.e. 20.0.1.5)
+If you list all the nova VMs again, you should see a new port has been attached to the VM-1 (i.e. 20.0.1.5)
 
     server53@OCP-server53:~$ nova list
     +--------------------------------------+------+--------+------------+-------------+---------------------------------------------------------+
@@ -371,29 +371,73 @@ If you check all the nova VMs again, you should see a new port is attached to th
     | 6235a3d6-8bca-4fba-abe2-08de81992541 | VM-3 | ACTIVE | -          | Running     | management=172.27.0.5; net-B-private=30.0.1.2           |
     +--------------------------------------+------+--------+------------+-------------+---------------------------------------------------------+
 
+#### Create a new bridge inside the guest VM 
 
+Now log into the guest VM. You need to login through the compute node first.
 
 First, you'd create a new bridge, e.g., br-test.
 
     $ sudo brctl addbr br-test
 
-Notice that brctl is not installed in the default image, you should download the package manually (with Internet).
+Notice that brctl package is not installed in the default Ubuntu image, you should have downloaded the package manually when the guest VM had Internet access (sudo apt-get install bridge-utils). If not, unfortunately, you have to pause here, and go to https://github.com/Chunhai/Documentations/wiki/How-to-configure-the-VM-so-that-it-can-access-Internet to get Internet access for the VM, install the needed package, then tear down the Internet access, and continue from below.
 
-Then, add two interfaces (in my case, eth1 and eth2 are two dataplane interfaces within the same subnet) of the VM to br-test
+Run ifconfig to see what are current interfaces. You should have 1 management interface, 2 data plane interfaces within the same subnet (one of which was just created in the previous step), and 1 local loopback interface.
+
+Then, add the two dataplane interfaces (in my case, eth1 and eth2) of the VM to the bridge (br-test) we just created.
 
     $ sudo brctl addif br-test eth1
     $ sudo brctl addif br-test eth2
-    $ sudo ip link set br-test up
-
-It should work now!
-
-(? how br-test is connected with ovs? port 20, port 19?)
+    $ sudo ip link set br-test up    <<<< bring the new bridge up
 
 
+## Topology and Port Numbers of OVS
 
-## ONOS VTN
+Now we need to find out what are the port numbers of the various interfaces of OVS, so that we can push correct flow rules to OVS for vlan cross-connect in the next step.
 
-In the ONOS-vtn GUI, http://10.155.136.57:8181/onos/v1/docs/#!/flows/post_flows_deviceId
+#### OVS southbound ports to VM
+
+First find out the OVS port numbers of the two ports that connect to VM. From ONOS-vtn GUI topology view.
+
+    http://10.155.136.57:8181/onos/ui/index.html#/topo
+
+By moving the mouse over the links connect OVS and VM/Ports, you can see the port number of the two links. In my case, it is OVS port 19 and port 20 which are connected to the VM.
+
+#### OVS northbound ports to ToR switch
+
+From ONOS-vtn active running terminal, by running cordvtn-node-check command, you can find out the OVS port number that is connected to ToR switch.
+
+    onos> cordvtn-node-check OCP-server51  <<<< change the hostname to yours which can be found by the cordvtn-nodes command
+
+    Current state : COMPLETE
+    br-int created and connected to ONOS : OK (of:0000000000000001)
+    VXLAN interface added to br-int : OK
+    Data plane interface is added to br-int and enabled : OK (eth2)
+    IP flushed from data plane interface : OK (eth2)
+    Data plane IP added to br-int : OK (11.0.1.10/24)
+    Local management IP added to br-int : OK (172.27.0.1/24)
+
+    [DEBUG]
+    of:0000000000000001 available=true driver=ovs {managementAddress=10.155.136.51, protocol=OF_13, channelId=10.155.136.51:41374}
+    port=LOCAL state=enabled {portName=br-int, portMac=7c:fe:90:bf:a1:30}
+    port=1 state=enabled {portName=vxlan, portMac=fe:88:7b:6f:0e:fe}
+    port=19 state=enabled {portName=tap8930c965-72, portMac=fe:16:3e:5d:64:8b}
+    port=4 state=enabled {portName=tapb47264bd-58, portMac=fe:16:3e:d8:11:1a}
+    port=5 state=enabled {portName=tap54428846-21, portMac=fe:16:3e:dd:05:0f}
+    port=6 state=enabled {portName=tapa3c9d6e0-35, portMac=fe:16:3e:4b:d1:6b}
+    port=26 state=enabled {portName=eth1, portMac=7c:fe:90:bf:a1:30}
+    port=20 state=enabled {portName=tap13fb5f85-19, portMac=fe:16:3e:72:c7:42}
+
+Since eth1 is my dataplane interface that connects the compute node (as well as the OVS) to the ToR switch, so port 26 is the port number of the northbound interface of OVS.
+
+Therefore, my OVS ports and flows are shows as follows:
+
+![OVS ports and flows](https://github.com/Chunhai/Documentations/blob/master/Images/OVS%20ports%20and%20flow.png)
+
+    
+## Post Flow Rules to OVS through ONOS-vtn API
+
+From the ONOS-vtn API portal, http://10.155.136.57:8181/onos/v1/docs/#!/flows/post_flows_deviceId, change the IP address to your ONOV-vtn running server/VM's IP address.
+
 Push four rules manually 
 
     {
@@ -413,7 +457,7 @@ Push four rules manually
         "criteria": [
           {
              "type": "IN_PORT",
-            "port": "24"
+            "port": "26"
           },
           {
             "type": "VLAN_VID",
@@ -441,7 +485,7 @@ Push four rules manually
         "criteria": [
           {
             "type": "IN_PORT",
-            "port": "24"
+            "port": "26"
           },
           {
             "type": "VLAN_VID",
@@ -466,7 +510,7 @@ Push four rules manually
           },
           {
             "type": "OUTPUT",
-            "port": "24"
+            "port": "26"
           }
         ]
        },
@@ -498,7 +542,7 @@ Push four rules manually
           },
           {
             "type": "OUTPUT",
-            "port": "24"
+            "port": "26"
           }
         ]
       },
