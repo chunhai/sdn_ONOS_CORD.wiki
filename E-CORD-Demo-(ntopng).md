@@ -186,7 +186,109 @@ As mentioned, the above method is actually a trick. Now Let's try a different wa
 
 ## ONOS Fabric
 
-The configuration file is the same as above.
+    {
+        "ports" : {
+        "of:0000000000000017/33" : {
+            "interfaces" : [
+            {
+                 "ips" : [ "11.0.2.254/24" ]
+            }
+            ]
+        },
+        "of:0000000000000018/33" : {
+            "interfaces" : [
+            {
+                "ips" : [ "11.0.1.254/24" ]
+            }
+            ]
+        }
+        },
+        "devices" : {
+            "of:0000000000000017" : {
+                "segmentrouting" : {
+                    "name" : "Leaf-R1",
+                    "nodeSid" : 101,
+                    "routerIp" : "11.0.2.254",
+                    "routerMac" : "00:00:00:00:02:80",
+                    "isEdgeRouter" : true,
+                    "adjacencySids" : []
+                }
+            },
+            "of:0000000000000018" : {
+                "segmentrouting" : {
+                    "name" : "Leaf-R2",
+                    "nodeSid" : 102,
+                    "routerIp" : "11.0.1.254",
+                    "routerMac" : "00:00:00:00:01:80",
+                    "isEdgeRouter" : true,
+                    "adjacencySids" : []
+                }
+            },
+            "of:0000000000000019" : {
+                "segmentrouting" : {
+                    "name" : "Spine-R1",
+                    "nodeSid" : 103,
+                    "routerIp" : "192.168.0.11",
+                    "routerMac" : "00:00:01:00:11:80",
+                    "isEdgeRouter" : false,
+                    "adjacencySids" : []
+                }
+            },
+            "of:0000000000000010" : {
+                "segmentrouting" : {
+                    "name" : "Spine-R2",
+                    "nodeSid" : 104,
+                    "routerIp" : "192.168.0.22",
+                    "routerMac" : "00:00:01:00:22:80",
+                    "isEdgeRouter" : false,
+                    "adjacencySids" : []
+                }
+            }
+        },
+        "hosts" : {
+            "00:0e:1e:97:06:22/-1" : {
+                "basic": {
+                    "ips": ["11.0.2.10"],
+                    "location": "of:0000000000000017/33"
+                }
+            },
+             "00:0e:1e:97:04:52/-1" : {
+                "basic": {
+                    "ips": ["11.0.1.10"],
+                    "location": "of:0000000000000018/33"
+                }
+            }
+        },
+        "apps" : {
+            "org.onosproject.segmentrouting" : {
+                "xconnect": {
+                    "of:0000000000000018": [
+                        {
+                            "vlan": 100,
+                            "ports": [33, 34],
+                            "name": "xtest"
+                         },
+                       {
+                          "vlan": 200,
+                          "ports": [33, 18]
+                        }
+                    ],
+                    "of:0000000000000010": [
+                        {
+                           "vlan": 200,
+                           "ports": [18, 2]
+                        }
+                    ],
+                    "of:0000000000000017": [
+                        {
+                           "vlan": 200,
+                           "ports": [36, 2]
+                        }
+                    ]
+                }
+            }
+        }
+    }
 
 ## ONOS VTN
 
