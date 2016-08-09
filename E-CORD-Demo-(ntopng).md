@@ -188,6 +188,8 @@ As mentioned, the above method is actually a trick. Now Let's try a different wa
 
 ## ONOS Fabric
 
+Modify the onos-sr configuration file to add VLAN Cross-Connect (xconnect) rules under the "app" section. Need to modify the physical switch id and port numbers according to your setup.
+
     {
         "ports" : {
         "of:0000000000000017/33" : {
@@ -261,7 +263,7 @@ As mentioned, the above method is actually a trick. Now Let's try a different wa
                 }
             }
         },
-        "apps" : {
+        "apps" : {                                   <<<< add this "apps" section, change to your switch and port setup
             "org.onosproject.segmentrouting" : {
                 "xconnect": {
                     "of:0000000000000018": [
