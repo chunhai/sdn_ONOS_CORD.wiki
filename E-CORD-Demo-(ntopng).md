@@ -305,7 +305,7 @@ Modify the onos-sr configuration file to add VLAN Cross-Connect (xconnect) rules
 
 ## Create a new port and a new bridge for the VM which installs ntopng VNF
 
-#### Create a new port for the guest VM from OpenStack head/controller node
+### Create a new port for the guest VM from OpenStack head/controller node
 
 From OpenStack Head/Controller node terminal.
 
@@ -371,7 +371,7 @@ If you list all the nova VMs again, you should see a new port has been attached 
     | 6235a3d6-8bca-4fba-abe2-08de81992541 | VM-3 | ACTIVE | -          | Running     | management=172.27.0.5; net-B-private=30.0.1.2           |
     +--------------------------------------+------+--------+------------+-------------+---------------------------------------------------------+
 
-#### Create a new bridge inside the guest VM 
+### Create a new bridge inside the guest VM 
 
 Now log into the guest VM. You need to login through the compute node first.
 
@@ -389,8 +389,14 @@ Then, add the two dataplane interfaces (in my case, eth1 and eth2) of the VM to 
     $ sudo brctl addif br-test eth2
     $ sudo ip link set br-test up    <<<< bring the new bridge up
 
+### Create a VLAN interface for the compute node
 
-## Topology and Port Numbers of OVS
+We need to create a VLAN interface
+
+TODO
+
+
+## Check Topology and Port Numbers of OVS
 
 Now we need to find out what are the port numbers of the various interfaces of OVS, so that we can push correct flow rules to OVS for vlan cross-connect in the next step.
 
