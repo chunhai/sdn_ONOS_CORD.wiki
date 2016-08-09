@@ -434,11 +434,17 @@ Therefore, my OVS ports and flows are shows as follows:
 ![OVS ports and flows](https://github.com/Chunhai/Documentations/blob/master/Images/OVS%20ports%20and%20flow.png)
 
     
-## Post Flow Rules to OVS through ONOS-vtn API
+## Post Flow Rules to OVS through ONOS-vtn API portal
 
-From the ONOS-vtn API portal, http://10.155.136.57:8181/onos/v1/docs/#!/flows/post_flows_deviceId, change the IP address to your ONOV-vtn running server/VM's IP address.
+From the ONOS-vtn API portal, http://10.155.136.57:8181/onos/v1/docs/#!/flows/post_flows_deviceId (change the IP address in the link to your ONOV-vtn running server/VM's IP address)
 
-Push four rules manually 
+The portal looks like this:
+
+![ONOS API Portal](https://github.com/Chunhai/Documentations/blob/master/Images/ONOS%20API%20Portal.png)
+
+Post four flow rules individually to the OVS. Click "Try It Out!" to apply. If you see "no content" in the Response Body at the bottom of the portal, it means the flow rule has been successfully posted.
+
+#### Flow Rule No.1
 
     {
       "priority": 60000,
@@ -467,6 +473,7 @@ Push four rules manually
       }
     }
 
+#### Flow Rule No.2
 
     {
       "priority": 60000,
@@ -495,6 +502,7 @@ Push four rules manually
       }
     }
 
+#### Flow Rule No.3
 
     {
       "priority": 60000,
@@ -528,6 +536,8 @@ Push four rules manually
       }
     }
 
+#### Flow Rule No.4
+
     {
       "priority": 60000,
       "timeout": 0,
@@ -559,6 +569,8 @@ Push four rules manually
         ]
       }
     }
+
+## Test
 
 
 
