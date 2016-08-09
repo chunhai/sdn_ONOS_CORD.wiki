@@ -190,7 +190,7 @@ See the diagram below for an architecture overview.
 
 ![VNF flow setup no trick](https://github.com/Chunhai/Documentations/blob/master/Images/VNF%20flow%20setup%20no%20trick.png)
 
-In this example setup, we reused the same compute node (but different ethernet ports) as the traffic generator. We manually set up the IP address of the newly connected ethernet port (i.e. eth3) to be 100.0.1.10 (on the "PE" side). Notice that: later on, we will configure the IP address of eth3.vlan100 as 100.0.2.10, but for eth3 port itself, the IP is 100.0.1.10. So do not be confused.
+In this example setup, we reused the same compute node (but different ethernet ports) as the traffic generator. On the compute node servers, we manually set up the IP address of the newly connected ethernet port (i.e. eth3) to be 100.0.1.10 (on the "PE" side). Notice that: later on, we will configure the IP address of eth3.vlan100 as 100.0.2.10, but for eth3 port itself, the IP is 100.0.1.10. So do not be confused.
 
 Do the same thing on the "optical 9800" side.
 
