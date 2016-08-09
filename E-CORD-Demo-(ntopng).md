@@ -182,7 +182,9 @@ Clear mirror port settings:
 
 # Update
 
-As mentioned, the above method is actually a trick. Now Let's try a different way that the traffic does go through the VM/VNF.
+As mentioned, the above method is actually a trick. Now Let's try a different way that the traffic does go through the VM/VNF. See the diagram below for an architecture overview.
+
+Documentations/VNF Traffic Flow Setup Example (No Trick).pdf
 
 ## ONOS Fabric
 
