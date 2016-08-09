@@ -302,8 +302,71 @@ Modify the onos-sr configuration file to add VLAN Cross-Connect (xconnect) rules
         }
     }
 
+
+## Create a new port and a new bridge inside of the VM which installs ntopng VNF
+
+#### Create a new port for the guest VM from OpenStack head/controller node
+
+From OpenStack Head/Controller node terminal.
+
+    server53@OCP-server53:~$ source devstack/openrc   <<<< authorization
+
+Check current network list and the corresponding network ID
+
+    server53@OCP-server53:~$ nova net-list
+    +--------------------------------------+---------------+------+
+    | ID                                   | Label         | CIDR |
+    +--------------------------------------+---------------+------+
+    | 384d2daa-63ba-4900-af28-3814f7f3c92f | management    | None |
+    | 3e5e4e7e-bcb3-498f-804c-4149fe9f8d62 | net-A-private | None |
+    | 3ecfcf0d-e6c8-4602-8180-e2f5983fe764 | net-B-private | None |
+    +--------------------------------------+---------------+------+
+    
+Create a new port in the tenant network where your VM (ntopng VNF) resides, i.e. net-A-private.
+
+    server53@OCP-server53:~$ neutron port-create 3e5e4e7e-bcb3-498f-804c-4149fe9f8d62   <<<< change the network ID to whatever in your case
+
+Find out the port ID of the port you just created
+
+    server53@OCP-server53:~$ neutron port-list
+
+    +--------------------------------------+------+-------------------+------------------------------------------     -----------------------------------------+
+    | id                                   | name | mac_address       | fixed_ips                                                                             |
+    +--------------------------------------+------+-------------------+------------------------------------------    -----------------------------------------+
+    | 107d496a-c5e6-409c-aade-cfa4aa739fb4 |      | fa:16:3e:27:60:35 | {"subnet_id": "cdc71d37-8faf-44a6-95ea-dbccb4040333", "ip_address": "172.27.0.4"} |
+    | 13fb5f85-19f8-4c39-8233-1b34f454cfc0 |      | fa:16:3e:72:c7:42 | {"subnet_id": "7ece0724-e7c2-45a4-8f90-fb793ba7e8b0", "ip_address": "20.0.1.5"}   |
+    | 1eb1b0a9-041e-4530-9099-5b32a4b363b5 |      | fa:16:3e:0e:f7:0b | {"subnet_id": "7ece0724-e7c2-45a4-8f90-fb793ba7e8b0", "ip_address": "20.0.1.4"}   |
+    | 444faeab-7f2a-435e-915a-40d595766739 |      | fa:16:3e:7e:35:5e | {"subnet_id": "7ece0724-e7c2-45a4-8f90-fb793ba7e8b0", "ip_address": "20.0.1.2"}   |
+    | 54428846-211e-4ebe-bf22-bb18314b681d |      | fa:16:3e:dd:05:0f | {"subnet_id": "8cb9a435-938a-4bfc-bbdd-2cb9eee9634e", "ip_address": "30.0.1.2"}   |
+    | 8930c965-7279-4ac6-a961-9345aa093df0 |      | fa:16:3e:5d:64:8b | {"subnet_id": "7ece0724-e7c2-45a4-8f90-fb793ba7e8b0", "ip_address": "20.0.1.3"}   |
+    | a3c9d6e0-35bb-4823-ba2a-eaece4515c11 |      | fa:16:3e:4b:d1:6b | {"subnet_id": "cdc71d37-8faf-44a6-95ea-dbccb4040333", "ip_address": "172.27.0.5"} |
+    | b47264bd-5881-4026-8ed9-a31e7a20554c |      | fa:16:3e:d8:11:1a | {"subnet_id": "cdc71d37-8faf-44a6-95ea-dbccb4040333", "ip_address": "172.27.0.3"} |
+    | b619a77c-5a44-4482-865c-101a5b44a704 |      | fa:16:3e:56:63:ea | {"subnet_id": "cdc71d37-8faf-44a6-95ea-dbccb4040333", "ip_address": "172.27.0.2"} |
+    +--------------------------------------+------+-------------------+-----------------------------------------------------------------------------------+
+
+    
+
+First, you'd create a new bridge, e.g., br-test.
+
+    $ sudo brctl addbr br-test
+
+Notice that brctl is not installed in the default image, you should download the package manually (with Internet).
+
+Then, add two interfaces (in my case, eth1 and eth2 are two dataplane interfaces within the same subnet) of the VM to br-test
+
+    $ sudo brctl addif br-test eth1
+    $ sudo brctl addif br-test eth2
+    $ sudo ip link set br-test up
+
+It should work now!
+
+(? how br-test is connected with ovs? port 20, port 19?)
+
+
+
 ## ONOS VTN
 
+In the ONOS-vtn GUI, http://10.155.136.57:8181/onos/v1/docs/#!/flows/post_flows_deviceId
 Push four rules manually 
 
     {
@@ -426,23 +489,6 @@ Push four rules manually
       }
     }
 
-## VM that installs ntopng
-
-First, you'd create a new bridge, e.g., br-test.
-
-    $ sudo brctl addbr br-test
-
-Notice that brctl is not installed in the default image, you should download the package manually (with Internet).
-
-Then, add two interfaces (in my case, eth1 and eth2 are two dataplane interfaces within the same subnet) of the VM to br-test
-
-    $ sudo brctl addif br-test eth1
-    $ sudo brctl addif br-test eth2
-    $ sudo ip link set br-test up
-
-It should work now!
-
-(? how br-test is connected with ovs? port 20, port 19?)
 
 
 ## Notice
