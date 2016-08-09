@@ -2,6 +2,8 @@
 
 #TRICK -  Traffic mirrored to ntopng VNF instead of going through it.
 
+This method is actually a trick, the traffic actually doesn't go through the VNF. Generally speaking, ovs copies a duplicated traffic by using mirror port. The original traffic is sent back to fabric with a different VLAN tag (OVS changes the VLAN tag and sends the packet back to the port where it first came in).
+
 ## Fabric ONOS
 
 Add VLAN cross-connect in the configure file 
@@ -179,9 +181,8 @@ Clear mirror port settings:
 
 
 # Update
-The above method is actually a trick, the traffic actually doesn't go through the VNF. Generally speaking, ovs copies a duplicated traffic by using mirror port. The original traffic is sent back to fabric with a different VLAN tag (OVS changes the VLAN tag and sends the packet back to the port where it first came in).
 
-Now Let's try a way that traffic does go through the VM.
+As mentioned, the above method is actually a trick. Now Let's try a different way that the traffic does go through the VM/VNF.
 
 ## ONOS Fabric
 
