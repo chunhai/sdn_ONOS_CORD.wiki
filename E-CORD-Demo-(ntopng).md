@@ -1,6 +1,7 @@
  Prerequisites : ONOS (fabric, VTN) are running successfully, ntopng is installed in the target VM .
 
-#TRICK
+#TRICK -  Traffic mirrored to ntopng VNF instead of going through it.
+
 ## Fabric ONOS
 
 Add VLAN in the configure file (? what's the purpose of VLAN cross-connect?)
