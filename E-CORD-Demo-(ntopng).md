@@ -188,7 +188,7 @@ As mentioned, the above method is actually a trick. Now Let's try a different wa
 
 ## ONOS Fabric
 
-Modify the onos-sr configuration file to add VLAN Cross-Connect (xconnect) rules under the "app" section. Need to modify the physical switch id and port numbers according to your setup.
+Modify the onos-sr configuration file to add VLAN Cross-Connect (xconnect) rules under the "apps" section. Need to modify the physical switch id and port numbers according to your setup.
 
     {
         "ports" : {
