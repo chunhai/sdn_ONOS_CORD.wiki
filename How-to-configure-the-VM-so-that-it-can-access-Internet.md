@@ -146,7 +146,7 @@ Delete the rules by line numbers, eg, FORWARD 6 and 7
     $ sudo iptables -D FORWARD 7
     $ sudo iptables -D FORWARD 6
 
-## Re-run ONOS-VTN
+## Re-run ONOS-VTN and Test
 
 You need to re-start ONOS-vtn by ok clean, install 2 .oar files, activate, push configuration file. Then check the status make sure both compute nodes' status are up:
 
