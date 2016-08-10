@@ -630,6 +630,8 @@ The FORWARD DROP command drops all the traffic, therefore, you can see the on-go
 
 You can resume the traffic by FORWARD ACCEPT.
 
+Now you completed a single site demo. We can do a cross-site demo by connecting two sites. 
+
 
 ## Notice
 
