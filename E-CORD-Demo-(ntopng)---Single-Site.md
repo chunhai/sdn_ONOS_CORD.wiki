@@ -1,4 +1,4 @@
- Prerequisites : ONOS (fabric, VTN) are running successfully, ntopng is installed in the target VM .
+ Prerequisites : ONOS (fabric, VTN) are running successfully, ntopng, ebtables, bridge-utils have been installed in the target VM .
 
 #TRICK -  Traffic mirrored to ntopng VNF instead of going through it.
 
