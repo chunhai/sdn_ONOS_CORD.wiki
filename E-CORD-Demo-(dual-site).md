@@ -58,7 +58,7 @@ Now we should be able to ping from one end compute node at Site 1 to the other e
 
 If we keep the ping going, we can test the two VNFs in between, as we did before in the single site demo.
 
-1. ntopng
+1. ntopng traffice analyzer
 2. ebtables firewall
 
 Please refer to https://github.com/Chunhai/Documentations/wiki/E-CORD-Demo-(ntopng)---Single-Site 
