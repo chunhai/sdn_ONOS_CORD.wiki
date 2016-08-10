@@ -1,6 +1,6 @@
  Prerequisites : ONOS (fabric, VTN) are running successfully, ntopng, ebtables, bridge-utils have been installed in the target VM .
 
-#TRICK -  Traffic mirrored to ntopng VNF instead of going through it.
+#TRICK -  Traffic mirrored to ntopng VNF instead of going through it. (ON.LAB E-CORD Demo at ONS 2016)
 
 This method is actually a trick, the traffic actually doesn't go through the VNF. Generally speaking, ovs copies a duplicated traffic by using mirror port. The original traffic is sent back to fabric with a different VLAN tag (OVS changes the VLAN tag and sends the packet back to the port where it first came in).
 
