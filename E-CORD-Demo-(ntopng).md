@@ -389,11 +389,29 @@ Then, add the two dataplane interfaces (in my case, eth1 and eth2) of the VM to 
     $ sudo brctl addif br-test eth2
     $ sudo ip link set br-test up    <<<< bring the new bridge up
 
-### Create a VLAN interface for the compute node
+### Create a VLAN interfaces for compute nodes at two ends (to mimic PE and Optical Equipment)
 
-We need to create a VLAN interface
+We need to create a VLAN interface on each of the two compute nodes.
 
-TODO
+Login one of the two compute nodes server. Load the 8021q module into the kernel.
+
+    sudo modprobe 8021q
+
+Create a new interface that is a member of a specific VLAN, VLAN id 100 is used on the left side compute node. We use the physical interface eth3 as the base in this example. This command will add an additional interface next to the physical interfaces which have been configured already, so your existing configuration of eth3 will not be affected.
+
+    sudo vconfig add eth3 100
+
+Assign an address (i.e. 100.0.2.10) to the new VLAN interface 
+
+    sudo ip addr add 100.0.2.10/24 dev eth3.100
+
+#### Notice 1: Since the above command is not permanent. So whenever you re-plug the cable to that interface (you will notice the eth3.100 interface no longer has the assigned IP address), you will need to redo the above command.
+
+Starting the new VLAN interface
+
+    sudo ip link set up eth3.100
+
+#### Notice 2: Repeat the above steps for the other end of compute node, except change the IP address to 100.0.2.20 and VLAN 200 of eth3.
 
 
 ## Check Topology and Port Numbers of OVS
@@ -578,7 +596,10 @@ Post four flow rules individually to the OVS. Click "Try It Out!" to apply. If y
 
 ## Test
 
-TO DO
+From one end of compute node server's VLAN interface (i.e. eth3.100), you should be able to ping the VLAN interface of the other end of compute node (i.e. eth3.200).
+
+    server51@OCP-server51:~$ ping -I eth3.100 100.0.2.20
+
 
 ## Notice
 
