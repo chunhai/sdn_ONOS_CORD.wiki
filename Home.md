@@ -12,7 +12,7 @@
 
 [Internet Access for VMs](https://github.com/Chunhai/Documentations/wiki/How-to-configure-the-VM-so-that-it-can-access-Internet)
 
-[E-CORD demo](https://github.com/Chunhai/Documentations/wiki/E-CORD-Demo-(ntopng))
+[E-CORD demo (single site)](https://github.com/Chunhai/Documentations/wiki/E-CORD-Demo-(ntopng)---Single-Site)
 
 #OpenStack
 
