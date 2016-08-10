@@ -600,6 +600,36 @@ From one end of compute node server's VLAN interface (i.e. eth3.100), you should
 
     server51@OCP-server51:~$ ping -I eth3.100 100.0.2.20
 
+Keep the ping going.
+
+### ntopng VNF test
+
+If you log in the ntopng UI from the compute node where the ntopng VNF is installed.
+
+    server51@OCP-server51:~$ firefox &
+
+    from the firefox web browser 
+    http://172.27.0.3:3000/   username: admin     password: admin
+
+From the UI you can see the flow talkers between the two compute nodes.
+
+
+### firewall VNF test
+
+We can use ebtables firewall as a VNF (running on the same server as ntopng) to block the traffic.
+
+Prerequisite: you have installed ebtables on the guest VM (when the VM had Internet access). Refer to the following link to get VM Internet access and install the ebtables firewall VNF. https://github.com/Chunhai/Documentations/wiki/How-to-configure-the-VM-so-that-it-can-access-Internet
+
+While you kept the pinging between the two end compute nodes going, you can turn on and turn off ebtables firewall within the guest VM as follows:
+
+    ubuntu@vm-1:~$ sudo ebtables -P FORWARD DROP   <<<< simply drops all the traffic
+
+    ubuntu@vm-1:~$ sudo ebtables -P FORWARD ACCEPT   <<<< RESUME
+
+The FORWARD DROP command drops all the traffic, therefore, you can see the on-going ping got stopped. 
+
+You can resume the traffic by FORWARD ACCEPT.
+
 
 ## Notice
 
