@@ -15,55 +15,78 @@ The disk space is suggested to set larger than 32GB. I set the vm network interf
     $ apt-get install -y vim virtualbox openssh-server httpie python-setuptools git python-pip
     $ pip install --upgrade httpie
     $ apt-get install -y python-keystoneclient python-novaclient python-glanceclient python-neutronclient
-    $ curl -L https://github.com/docker/machine/releases/download/v0.7.0/docker-machine-`uname -s`-`uname -m` > /usr/local/bin/docker-machine && \
-chmod +x /usr/local/bin/docker-machine
+    $ curl -L https://github.com/docker/machine/releases/download/v0.7.0/docker-machine-`uname -s`-`uname -m` > /usr/local/bin/docker-machine && \chmod +x /usr/local/bin/docker-machine
+
+The last command to install Docker can be found in https://docs.docker.com/machine/install-machine/
+
 
 ##3. XOS Setup
+
 ### Install XOS
-    $ git clone https://gerrit.opencord.org/xos
-    $ cd xos
-    $ git checkout e582c709f0ebbca1fd6e1017f167f70f727e9dd9      <<<<<<< This is the only version I test
-    $ cd xos/xos/configurations/cord-pod/
+    $ git clone https://gerrit.opencord.org/service-profile
+    $ cd service-profile/cord-pod
+
 Edit admin-openrc.sh as following:
 
     export OS_TENANT_NAME=admin
     export OS_USERNAME=admin
     export OS_PASSWORD=nova
-    export OS_AUTH_URL=http://10.155.136.40:35357/v2.0  <<<OpenStack controller IP
+    export OS_AUTH_URL=http://10.155.136.40:35357/v2.0  <<<OpenStack head/controller node's IP
 
-Copy the SSH keys to this folder
+Generate SSH key and copy the SSH keys to the following folder
 
-    root@xos:~/xos/xos/configurations/cord-pod$ cp ~/.ssh/id_rsa ~/xos/xos/configurations/cord-pod/
-    root@xos:~/xos/xos/configurations/cord-pod$ cp ~/.ssh/id_rsa.pub ~/xos/xos/configurations/cord-pod/
-If id_rsa and id_rsa.pub don't exist, create them by the following command. Don't do anything in the middle just click "enter" .
+    root@xos-VirtualBox:~# ssh-keygen -t rsa   <<< hit enter, enter, enter to use default folder and passcode, if the id_rsa already exist, then do not need to overwrite
 
-    root@xos:~/xos/xos/configurations/cord-pod$ ssh-keygen -t rsa
-Run make. Make sure you are under ~/xos/xos/configurations/cord-pod/
+    root@xos-VirtualBox:~# cp ~/.ssh/id_rsa service-profile/cord-pod/
+    root@xos-VirtualBox:~# cp ~/.ssh/id_rsa.pub service-profile/cord-pod/
 
-    root@xos:~/xos/xos/configurations/cord-pod$ make
+copy the content of id_rsa file to a newly created file node_key
 
-Don't worry if there are some errors. It's because it downloaded the latest docker images, which we don't want. In this case, firstly delete the images ($ docker rmi ***) that were alreadly downloaded except xosproject/xos-postgres. Then, let's download the following image:
+    root@xos-VirtualBox:~# cd service-profile/cord-pod  <<<< get into the cord-pod folder
+    root@xos-VirtualBox:~/service-profile/cord-pod# touch node_key   <<<< generate a new file node_key
 
-    $ docker pull xosproject/xos-synchronizer-openstack@sha256:314087492275871f417652217f06d69cd5713650429846f434d85e853d17f863
-    $ docker pull xosproject/xos@sha256:6a3a4c457b206d7c509f40e68052e6da1be0d02569aedb2a7a48eeeda2329139
-    $ docker pull xosproject/xos-synchronizer-onboarding@sha256:3f59367eded99d523b0258b883d5d5419c275cb97a82afd5bcc24cf86a3ab8c4
+    root@xos-VirtualBox:~/service-profile/cord-pod# vim id_rsa  <<< copy the content of id_rsa to node_key
+    root@xos-VirtualBox:~/service-profile/cord-pod# vim node_key
 
-Then, tag these images as latest so we can fool the xos installation not download the latest. 
+#### Notice:
 
-    $ docker tag 526691952aba xosproject/xos-synchronizer-openstack:latest   <<<<<container ID may be different
-    $ docker tag 942dccd182d7 xosproject/xos:latest                           <<<<<container ID may be different
-    $ docker tag d23003c947cc xosproject/xos-synchronizer-onboarding:latest  <<<<<container ID may be different
-Make again
+Need to allow the XOS VM be able to SSH into all other nodes (2 compute nodes, 1 head/controller node, onos-vtn VM, onos-sr VM) as both normal user and root user WITHOUT KEY. 
 
-    $ make
-It takes serval minutes. After it's done, try to login xos GUI via browser (10.155.136.40 in my case with "padmin@vicci.org" and "letmein"). Check the user status, it should be green in the front. You can also see the compute nodes under sites>nodes.
+Follow the instructions in https://github.com/Chunhai/Documentations/wiki/CORD-POD-(OpenStack,-XOS,-ONOS,-Fabric)-Installation-from-Scratch 
+Section Compute Node, 3. Install and Configure OVS, #####Notice: section on how to do it.
 
-###VTN
+Verify you can ssh into all the nodes from XOS VM without password
+
+    root@xos-VirtualBox:~/service-profile/cord-pod# ssh -i service-profile/cord-pod/node_key root@10.155.136.51
+    ... same test for all other nodes with both normal user and root user
+
+Now we need to create some containers that XOS needs from locally. Make sure you are under ~/service-profile/cord-pod folder
+
+    ~$ cd service-profile/cord-pod
+    root@xos-VirtualBox:~/service-profile/cord-pod# make local_containers
+
+Under the same folder, run make, to install XOS
+
+    root@xos-VirtualBox:~/service-profile/cord-pod# make
+
+Now you can log into the XOS GUI at 
+
+     http://10.155.136.59/ (change to your IP address)
+     username: padmin@vicci.org
+     password: letmein
+
+But so far, you still do not have any services installed on XOS. So you need to do that next.
+
+
+### Install VTN Service
 
 Generate vtn-external.yaml：
 
-    root@xos:~/xos/xos/configurations/cord-pod$ make vtn-external.yaml
-Edit vtn-external.yaml:
+    root@xos:~/service-profile/cord-pod$ make vtn-external.yaml
+
+It takes a while to run the above command.
+
+Then edit vtn-external.yaml:
 
     tosca_definitions_version: tosca_simple_yaml_1_0
 
@@ -82,7 +105,7 @@ Edit vtn-external.yaml:
               kind: onos
               view_url: /admin/onos/onosservice/$id$/
               no_container: true
-              rest_hostname: 10.155.131.126        <<<<<<ONOS Controller IP
+              rest_hostname: 10.155.131.126        <<<<<<ONOS-vtn Controller IP
               replaces: service_ONOS_CORD
 
         service#vtn:
@@ -91,7 +114,7 @@ Edit vtn-external.yaml:
               view_url: /admin/vtn/vtnservice/$id$/
               privateGatewayMac: 00:00:00:00:00:01        <<<<<<The same as network-cfg in the ONOS section
               localManagementIp: 172.27.0.1/24            <<<<<<The same as network-cfg in the ONOS section
-              ovsdbPort: 6640                             <<<<<<The same as network-cfg in the ONOS section
+              ovsdbPort: 6640                             <<<<<<Change to 6640
               sshUser: root                               <<<<<<NOT SURE, maybe its xos user 
               sshKeyFile: /root/node_key                  <<<<<<Note sure, is it related to the ssh user in ONOS cfg file? Generate this file by yourself, and copy id_rsa into this file
               sshPort: 22
@@ -122,7 +145,7 @@ Edit vtn-external.yaml:
           type: tosca.nodes.Tag
           properties:
               name: dataPlaneIntf
-              value: eth1                               <<<<<<The same as network-cfg in the ONOS section
+              value: eth1                               <<<<<<Change to your compute node's dataplane interface
           requirements:
               - target:
                   node: server8-PowerEdge-R730
@@ -136,7 +159,7 @@ Edit vtn-external.yaml:
           type: tosca.nodes.Tag
           properties:
               name: dataPlaneIp
-              value: 11.0.1.10                          <<<<<<<<<<<<<The same as network-cfg in the ONOS section
+              value: 11.0.1.10                          <<<<<<<<<<<<<Change, the same as network-cfg in the ONOS section
           requirements:
               - target:
                   node: server8-PowerEdge-R730
@@ -200,12 +223,13 @@ Edit vtn-external.yaml:
                   node: service#vtn
                   relationship: tosca.relationships.UsedByService
           properties:
-              install_dependencies: https://github.com/Chunhai/Documentations/blob/master/cord-config-1.0-SNAPSHOT.oar,https://github.com/Chunhai/Documentations/blob/master/vtn-1.0-SNAPSHOT.oar          <<<<<<< Not sure if it's right
+              install_dependencies: https://github.com/Chunhai/Documentations/blob/master/cord-config-1.0-SNAPSHOT.oar,https://github.com/Chunhai/Documentations/blob/master/vtn-1.0-SNAPSHOT.oar          <<<<<<< Change to our own path. 
               dependencies: org.onosproject.drivers, org.onosproject.drivers.ovsdb, org.onosproject.openflow-base, org.onosproject.ovsdb-base, org.onosproject.dhcp
               autogenerate: vtn-network-cfg
-Check the docker containers:
 
-    root@xos:~/xos/xos/configurations/cord-pod$ docker ps
+List all the docker containers that XOS uses as synchronizers:
+
+    root@xos:~/service-profile/cord-pod$ docker ps
     CONTAINER ID        IMAGE                                    COMMAND                  CREATED           STATUS              PORTS                          NAMES
     17e99b9b9ad7        b9812b5fb56a                             "/bin/sh -c '/usr/bin"   16 hours ago        Up 16 hours         8000/tcp                       kickass_williams
     6de10e67fe0d        xosproject/xos-ui                        "python /opt/xos/mana"   4 days ago          Up 4 days           0.0.0.0:80->80/tcp, 8000/tcp   cordpod_xos_ui_1
@@ -219,20 +243,25 @@ Check the docker containers:
     b3218b834afa        xosproject/xos                           "python /opt/xos/mana"   4 days ago          Up 4 days           0.0.0.0:81->81/tcp, 8000/tcp   cordpodbs_xos_bootstrap_ui_1
     ca5bef3ccdd2        xosproject/xos-postgres                  "/usr/lib/postgresql/"   4 days ago          Up 4 days           5432/tcp                       cordpodbs_xos_db_1 
 
-Get into xos-synchronizer-onos:
+Get into xos-synchronizer-onos container:
 
     $ docker exec -it  CONTAINER_ID bash  
 CONTAINER_ID, in this case is 3d545d0d7c41.
 
-Add the following two lines in the etc/hosts:
+Open the etc/hosts file within the container:
 
-    10.155.136.38 server8-PowerEdge-R730     <<<<<< compute node1 ip and hostname
+    root@84a988aa6ee7:/opt/xos# vi /etc/hosts
+
+and add the following two lines below the first line: (127.0.0.1       localhost)
+
+    10.155.136.38 server8-PowerEdge-R730     <<<<<< compute node1 ip and hostname (shown in onos> cordvtn-nodes)
     10.155.136.39 server9-PowerEdge-R730     <<<<<<< compute node2 ip and hostname
 
-Exit from container, then, 
+Exit from container, then install vtn service
 
-    root@xos:~/xos/xos/configurations/cord-pod$ make vtn
-Go to http://xos_ip/admin/onos/onosapp/, select VTN_ONOS_app (status should be green), then the Attributes tab, and look for the rest_onos/v1/network/configuration/ attribute. You can change it or replace with your customized cfg file.
+    root@xos:~/service-profile/cord-pod$ make vtn
+
+Go to http://xos_ip/admin/onos/onosapp/, select VTN_ONOS_app (status should be green), then the Attributes tab, and look for the rest_onos/v1/network/configuration/ attribute. This auto-generated file should be the same as your onos-tvn configuration file. You can change it or replace with your customized cfg file.
 
 In the ONOS terminal:
 
@@ -248,27 +277,57 @@ This section assumes you have already known how to deploy the segment routing wi
 
 Generate fabric.yaml:
 
-    root@xos:~/xos/xos/configurations/cord-pod$ make fabric.yaml
+    root@xos:~/service-profile/cord-pod$ make fabric.yaml
 
-Edit the fabric.yaml file, change the rest_hostname to the ONOS controller IP, e.g., 10.155.136.42. Then,
+Edit the fabric.yaml file, only change the following sections:
 
-    root@xos:~/xos/xos/configurations/cord-pod$ make fabric
+change the rest_hostname to the ONOS controller IP, e.g., 10.155.136.42. 
 
-Now, check the following things: 
+    service#ONOS_Fabric:
+      type: tosca.nodes.ONOSService
+      requirements:
+      properties:
+          kind: onos
+          view_url: /admin/onos/onosservice/$id$/
+          no_container: true
+          rest_hostname: 10.155.136.42  <<<< change here
+          replaces: service_ONOS_Fabric
+          rest_onos/v1/network/configuration/: { get_artifact: [ SELF, fabric_network_cfg_json, LOCAL_FILE ] }
+      artifacts:
+          fabric_network_cfg_json: /root/setup/network-cfg-quickstart.json
 
-Firstly, check the OVS status in each compute node, the bridge (br-int by default) IP should be the dataPlaneIp in the ONOS Settings section. If not, manually set them again. Besides, the controller IP of both OVSs should be ONOS (that runs VTN), e.g., 10.155.131.126. If not, manually set them by $ sudo ovs-vsctl set-controller br-int tcp: 10.155.131.126. In addition, the dataPlaneIntf (eth1) should be automatically attached to the bridge and the IP of eth1 should be removed at the same time.  
+Change the compute nodes' location to correct ToR switch and its ports
 
-Secondly, check the cordvtn-nodes again, if the status is not COMPLETE, push the configuration file again.
+   OCP-server51_location_tag:
+      type: tosca.nodes.Tag
+      properties:
+          name: location
+          value: of:0000000000000011/26   <<<<< change here and the other compute node as well
 
-Thirdly, check:
+Then,
+
+    root@xos:~/service-profile/cord-pod$ make fabric
+
+Now from XOS GUI, you will see ONOS_Fabric service added under the Services tab. But you will notice that the autogenerated ONOS-fabric configuration file (under Additional Attributes of ONOS_FABRIC service) is not correct. Therefore, we still need to manually push the correct onos_sr configuration file to make it work. You can also modify the configuration file in the XOS GUI and save it.
+
+Now, you can check the following things to make the fabric work. You should already done most of them before. 
+
+Firstly, check the OVS status in each compute node, the bridge (br-int by default) IP should be the dataPlaneIp in the ONOS Settings section. If not, manually set them again. Besides, the controller IP of both OVSs should be ONOS-vtn, e.g., 10.155.131.126. If not, manually set them by $ sudo ovs-vsctl set-controller br-int tcp: 10.155.131.126. In addition, the dataPlaneIntf (eth1) should be automatically attached to the bridge and the IP of eth1 should be removed at the same time.  
+
+Secondly, check the cordvtn-nodes again, if the status is not COMPLETE, push the ONOS-vtn configuration file again.
+
+Thirdly, add route between the two compute nodes:
 
     $ sudo route add -net 11.0.1.0/24 gw 11.0.2.254 dev br-int    <<<<<<<<<In the server which br-int ip is 11.0.2.10
     $ sudo route add -net 11.0.2.0/24 gw 11.0.1.254 dev br-int     <<<<<<<<In the server which br-int ip is 11.0.1.10
 
-Lastly, run the ONOS (segmentrouting) and push the fabric configuration file (not the same as above). In each compute node, you should be able to ping the other OVS with the current one. For example, ping -I br-int 11.0.1.10 or 11.0.2.10 should work.
+Lastly, run the ONOS-sr and push the correct fabric configuration file (not the same as above). In each compute node, you should be able to ping the other OVS with the current one. For example, ping -I br-int 11.0.1.10 or 11.0.2.10 should work.
 
+
+#### Below is XOS services for M-CORD only
 ### VSG
 Modify the cord-vtn-vsg.yaml, comment the vOLT_ONOS_app section (Not ready yet). Besides, change addresses_vsg and  addresses_exampleservice-public section so that it contains the IP address block, gateway IP, and gateway MAC of the CORD fabric. 
 
     root@xos:~/xos/xos/configurations/cord-pod$ make cord
+
 After this, an instance should be created successfully. Enjoy!
