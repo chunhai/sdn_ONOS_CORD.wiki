@@ -6,7 +6,7 @@ This method is actually a trick, the traffic actually doesn't go through the VNF
 
 ## Fabric ONOS
 
-Add VLAN cross-connect in the onos-sr configure file 
+Add VLAN cross-connect apps in the onos-sr configure file 
 
     {
       "apps" : {
