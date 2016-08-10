@@ -464,4 +464,6 @@ Also you can check the individual compute node's status by:
 
 This should complete the onos-vtn set up, and you should be able to do the ping test from one OVS to another server, as shown in the section above.
 
+# XOS Install and Setup
 
+Please follow this link for XOS related installation: https://github.com/Chunhai/Documentations/wiki/XOS-Installation-and-Setup
