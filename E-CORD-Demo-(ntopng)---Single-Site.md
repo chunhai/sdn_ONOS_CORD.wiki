@@ -180,7 +180,7 @@ Clear mirror port settings:
     $ sudo ovs-vsctl clear bridge br-int mirrors
 
 
-# Update
+# TRICK FIXED - Traffic now flow through VM/VNF
 
 As mentioned, the above method is actually a trick. Now Let's try a different way that the traffic does go through the VM/VNF. 
 
