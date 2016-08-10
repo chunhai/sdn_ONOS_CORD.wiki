@@ -14,6 +14,8 @@
 
 [E-CORD demo (single site)](https://github.com/Chunhai/Documentations/wiki/E-CORD-Demo-(ntopng)---Single-Site)
 
+[E-CORD demo (dual site)](https://github.com/Chunhai/Documentations/wiki/E-CORD-Demo-(dual-site))
+
 #OpenStack
 
 [VM and Tenant Network Creation] (https://github.com/Chunhai/Documentations/wiki/Create-and-Configure-VM-and-Tenant-Networks-within-OpenStack)
