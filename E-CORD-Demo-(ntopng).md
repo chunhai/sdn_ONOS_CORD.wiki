@@ -605,7 +605,7 @@ From one end of compute node server's VLAN interface (i.e. eth3.100), you should
 
 1. Everytime you re-plug the cables connect to the compute nodes, you need to reset the VLAN interface's IP address.
 
-2. Everytime you restart ONOS-vtn, you need to manually push the OVS flow rules again.
+2. Everytime you restart ONOS-vtn, you need to manually push the four OVS flow rules again.
 
 3. The source IP and the destination IP should be in the same subnet, otherwise, it does not work.
 
