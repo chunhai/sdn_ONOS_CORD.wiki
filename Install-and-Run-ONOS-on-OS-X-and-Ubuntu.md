@@ -201,5 +201,16 @@ Once the webpage is opened, you use following credentials to log in
 
     password: karaf
 
+
+## Notice: (as of 08/11/2016, may not need this in the future when ON.LAB updates VTN with ONOS v1.7)
+For the ONOS that will be used for VTN, we cannot use the latest version v1.7 because VTN is not fully supported in the 1.7 ONOS version. Therefore, we need to pull an earlier version of ONOS for the VTN. 
+
+To do that, we first log into the ONOS-vtn server, under the onos folder where we have installed the latest version of onos.
+
+    onos-vtn@onos-vtn-VirtualBox:~$ cd onos
+    onos-vtn@onos-vtn-VirtualBox:~/onos$ git checkout onos-1.6  <<<< pull onos version 1.6
+
+Then build this version locally as shown in Step #5 (mcis or mvn). And then follow from there.
+
 #Reference:
    https://wiki.onosproject.org/display/ONOS/Installing+and+Running+ONOS
