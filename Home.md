@@ -18,8 +18,11 @@
 
 #OpenStack
 
-[VM and Tenant Network Creation] (https://github.com/Chunhai/Documentations/wiki/Create-and-Configure-VM-and-Tenant-Networks-within-OpenStack)
+[VM and Tenant Network Creation](https://github.com/Chunhai/Documentations/wiki/Create-and-Configure-VM-and-Tenant-Networks-within-OpenStack)
 
 #VNF
 
 [Create-a-ntopng-Traffic-Analyzer-VNF](https://github.com/Chunhai/Documentations/wiki/Create-a-ntopng-Traffic-Analyzer-VNF)
+
+# XOS
+[Installation and Setup](https://github.com/chunhai/sdn_ONOS_CORD/wiki/XOS-Installation-and-Setup)
